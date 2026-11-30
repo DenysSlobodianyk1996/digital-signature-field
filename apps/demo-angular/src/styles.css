@@ -1,73 +1,18 @@
-body {
-  font-family: system-ui, sans-serif;
-  margin: 0 auto;
-  padding: 16px;
-  max-width: 720px;
-}
+/* The shared demo design (demo-styles.css, first in angular.json `styles`) styles the shell and the cards. */
 
-dsf-signature {
-  width: 100%;
-  max-width: 480px;
-}
-
-output {
+/* <app-root> sits between the app bar and the footer and holds main. */
+app-root {
   display: block;
-  word-break: break-all;
-  font-family: ui-monospace, monospace;
-  font-size: 12px;
 }
 
-section {
+/* The two bindings of the Default card, side by side. */
+.dsf-demo-cols > div {
   display: grid;
-  gap: 12px;
-  padding-block: 16px;
-  border-top: 1px solid #e5e7eb;
+  gap: var(--space-3);
+  align-content: start;
 }
 
-section > h2,
-section > p {
-  margin: 0;
-}
-
-section > button {
-  justify-self: start;
-}
-
-.side-by-side {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-}
-
-.value {
-  display: grid;
-  gap: 8px;
-}
-
-.value > img {
-  justify-self: start;
-  max-width: 200px;
-  border: 1px solid #ccc;
-}
-
-.toolbar {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-}
-
-dialog {
-  width: min(560px, calc(100vw - 32px));
-  box-sizing: border-box;
-  display: grid;
-  gap: 12px;
-}
-
-dialog:not([open]) {
-  display: none;
-}
-
-dialog > h3 {
+.dsf-demo-cols p {
   margin: 0;
 }
 
@@ -88,11 +33,4 @@ dialog > h3 {
 
 .fancy-signature digital-signature-field::part(action) {
   border-radius: 999px;
-}
-
-/* "← All demos": back to the GitHub Pages index (or the README's demo list when served at the root). */
-.all-demos {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: #1d4ed8;
 }

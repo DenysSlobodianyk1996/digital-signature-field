@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "exports": {
-    "./demo-styles.css": "./dist/demo-styles.css"
+    "./demo-styles.css": "./dist/demo-styles.css",
+    "./demo-code.js": {
+      "types": "./dist/demo-code.d.ts",
+      "default": "./dist/demo-code.js"
+    }
   }
 }

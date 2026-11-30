@@ -8,6 +8,12 @@
     <!-- The shared demo design (packages/demo-styles), copied next to this page by scripts/build.mjs. -->
     <link rel="stylesheet" href="./demo-styles.css" />
     <link rel="stylesheet" href="./styles.css" />
+    <!-- The Custom styles example's own stylesheet (shown in that card's code view). -->
+    <link rel="stylesheet" href="./examples/custom-styles.css" />
+    <!-- The examples import the element by its package name, as on a real page; here it maps to the local build. -->
+    <script type="importmap">
+      { "imports": { "@digital-signature-field/element": "./element/index.js" } }
+    </script>
     <script type="module" src="./main.js"></script>
   </head>
   <body class="dsf-demo-page">
@@ -28,133 +34,115 @@
     <main class="dsf-demo-main">
       <p class="dsf-demo-intro">Plain HTML and a JavaScript module: no framework, no bundler.</p>
 
+      <!--
+        Each card is a shell: heading, description and value panel. main.js fetches the card's example files
+        (src/examples/<data-example>.*), inserts the markup before the value panel, imports the module and
+        gives the same texts to <dsf-demo-code>, the Preview | Code toggle.
+      -->
+
       <!-- Variant 1: the README's Vanilla JS recipe, a native form with `required`. -->
       <section class="dsf-demo-card" data-testid="default">
-        <h2>Default</h2>
-        <p>
-          The default layout, actions bar below the drawing area, in a native <code>&lt;form&gt;</code> with
-          <code>required</code>. Submit reads the value with <code>FormData</code>.
-        </p>
-        <form id="consent">
-          <digital-signature-field name="signature" required actions="undo redo clear"></digital-signature-field>
-          <img id="consent-preview" alt="Your signature" hidden />
-          <button>Submit</button>
-          <output id="consent-submitted" hidden></output>
-        </form>
-        <div class="dsf-demo-value">
-          <details>
-            <summary>Raw value</summary>
-            <output data-testid="value">null</output>
-          </details>
-        </div>
+        <dsf-demo-code data-example="default.html default.js">
+          <h2 slot="header">Default</h2>
+          <p slot="header">
+            The default layout, actions bar below the drawing area, in a native <code>&lt;form&gt;</code> with
+            <code>required</code>. Submit reads the value with <code>FormData</code>.
+          </p>
+          <div class="dsf-demo-value">
+            <details>
+              <summary>Raw value</summary>
+              <output data-testid="value">null</output>
+            </details>
+          </div>
+        </dsf-demo-code>
       </section>
 
       <!-- Variant 4: `actions="none"`, the page's own toolbar driven by `dsf-history-change`. -->
       <section class="dsf-demo-card" data-testid="headless">
-        <h2>Headless with the page's own toolbar</h2>
-        <p>
-          <code>actions="none"</code> hides the built-in bar. The buttons below call <code>undo()</code>,
-          <code>redo()</code> and <code>clear()</code>, and <code>dsf-history-change</code> enables them.
-        </p>
-        <digital-signature-field id="headless-field" actions="none"></digital-signature-field>
-        <div class="dsf-demo-row" role="toolbar" aria-label="Signature">
-          <button type="button" id="headless-undo" disabled>Undo</button>
-          <button type="button" id="headless-redo" disabled>Redo</button>
-          <button type="button" id="headless-clear" class="dsf-demo-btn--outlined" disabled>Start over</button>
-        </div>
-        <div class="dsf-demo-value" data-value-view>
-          <img alt="Signature preview" hidden />
-          <details>
-            <summary>Raw value</summary>
-            <output data-testid="value">null</output>
-          </details>
-        </div>
+        <dsf-demo-code data-example="headless.html headless.js">
+          <h2 slot="header">Headless with the page's own toolbar</h2>
+          <p slot="header">
+            <code>actions="none"</code> hides the built-in bar. The buttons below call <code>undo()</code>,
+            <code>redo()</code> and <code>clear()</code>, and <code>dsf-history-change</code> enables them.
+          </p>
+          <div class="dsf-demo-value">
+            <img alt="Signature preview" hidden />
+            <details>
+              <summary>Raw value</summary>
+              <output data-testid="value">null</output>
+            </details>
+          </div>
+        </dsf-demo-code>
       </section>
 
       <section class="dsf-demo-card" data-testid="custom-styles">
-        <h2>Custom styles</h2>
-        <p>
-          Custom properties and <code>::part()</code> in the page's stylesheet (<code>.fancy-signature</code>), plus an
-          extra sheet through the <code>styles</code> property.
-        </p>
-        <digital-signature-field id="styled-field" class="fancy-signature"></digital-signature-field>
-        <div class="dsf-demo-value" data-value-view>
-          <img alt="Signature preview" hidden />
-          <details>
-            <summary>Raw value</summary>
-            <output data-testid="value">null</output>
-          </details>
-        </div>
+        <dsf-demo-code data-example="custom-styles.html custom-styles.css custom-styles.js">
+          <h2 slot="header">Custom styles</h2>
+          <p slot="header">
+            Custom properties and <code>::part()</code> in the page's stylesheet (<code>.fancy-signature</code>), plus
+            an extra sheet through the <code>styles</code> property.
+          </p>
+          <div class="dsf-demo-value">
+            <img alt="Signature preview" hidden />
+            <details>
+              <summary>Raw value</summary>
+              <output data-testid="value">null</output>
+            </details>
+          </div>
+        </dsf-demo-code>
       </section>
 
       <!-- Variant 5: preview + native <dialog>; the dialog edits a copy. -->
       <section class="dsf-demo-card" data-testid="dialog">
-        <h2>Preview + dialog</h2>
-        <p>
-          The form shows the value as an <code>&lt;img&gt;</code>. The dialog edits a copy: <b>Save</b> copies it into
-          the form, <b>Cancel</b> discards it.
-        </p>
-        <div class="dsf-demo-value" data-value-view>
-          <img alt="Signature preview" hidden />
-          <details>
-            <summary>Raw value</summary>
-            <output data-testid="value">null</output>
-          </details>
-        </div>
-        <button type="button" id="dialog-open">Add signature</button>
-
-        <dialog id="dialog" aria-labelledby="dialog-title">
-          <h3 id="dialog-title">Sign here</h3>
-          <digital-signature-field id="dialog-field"></digital-signature-field>
-          <div class="dsf-demo-row dsf-demo-row--end">
-            <button type="button" id="dialog-cancel" class="dsf-demo-btn--outlined">Cancel</button>
-            <button type="button" id="dialog-save" class="dsf-demo-btn--filled">Save</button>
+        <dsf-demo-code data-example="dialog.html dialog.js">
+          <h2 slot="header">Preview + dialog</h2>
+          <p slot="header">
+            The page shows the value as an <code>&lt;img&gt;</code>. The dialog edits a copy: <b>Save</b> copies it
+            into the page, <b>Cancel</b> discards it.
+          </p>
+          <div class="dsf-demo-value">
+            <details>
+              <summary>Raw value</summary>
+              <output data-testid="value">null</output>
+            </details>
           </div>
-        </dialog>
+        </dsf-demo-code>
       </section>
 
       <!-- Variant 2: attributes only, plus the `penColors` property. -->
       <section class="dsf-demo-card" data-testid="pen-options">
-        <h2>Actions bar above, with pen options</h2>
-        <p>
-          <code>actions="color width undo redo clear"</code>, <code>actions-position="top"</code>,
-          <code>penColors</code> and <code>pressure</code>.
-        </p>
-        <digital-signature-field
-          id="pen-options-field"
-          actions="color width undo redo clear"
-          actions-position="top"
-          pressure
-        ></digital-signature-field>
-        <div class="dsf-demo-value" data-value-view>
-          <img alt="Signature preview" hidden />
-          <details>
-            <summary>Raw value</summary>
-            <output data-testid="value">null</output>
-          </details>
-        </div>
+        <dsf-demo-code data-example="pen-options.html pen-options.js">
+          <h2 slot="header">Actions bar above, with pen options</h2>
+          <p slot="header">
+            <code>actions="color width undo redo clear"</code>, <code>actions-position="top"</code>,
+            <code>penColors</code> and <code>pressure</code>.
+          </p>
+          <div class="dsf-demo-value">
+            <img alt="Signature preview" hidden />
+            <details>
+              <summary>Raw value</summary>
+              <output data-testid="value">null</output>
+            </details>
+          </div>
+        </dsf-demo-code>
       </section>
 
       <!-- Variant 3: side rail; `end` follows `dir`. -->
       <section class="dsf-demo-card" data-testid="side-rail">
-        <h2>Side rail, right to left</h2>
-        <p>
-          <code>actions-position="end"</code> with <code>dir="rtl"</code>: the rail moves to the left. Labels are
-          translated through <code>labels</code>.
-        </p>
-        <digital-signature-field
-          id="side-rail-field"
-          dir="rtl"
-          actions="undo redo clear"
-          actions-position="end"
-        ></digital-signature-field>
-        <div class="dsf-demo-value" data-value-view>
-          <img alt="Signature preview" hidden />
-          <details>
-            <summary>Raw value</summary>
-            <output data-testid="value">null</output>
-          </details>
-        </div>
+        <dsf-demo-code data-example="side-rail.html side-rail.js">
+          <h2 slot="header">Side rail, right to left</h2>
+          <p slot="header">
+            <code>actions-position="end"</code> with <code>dir="rtl"</code>: the rail moves to the left. Labels are
+            translated through <code>labels</code>.
+          </p>
+          <div class="dsf-demo-value">
+            <img alt="Signature preview" hidden />
+            <details>
+              <summary>Raw value</summary>
+              <output data-testid="value">null</output>
+            </details>
+          </div>
+        </dsf-demo-code>
       </section>
     </main>
     <footer class="dsf-demo-footer">

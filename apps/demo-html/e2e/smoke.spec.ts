@@ -147,7 +147,8 @@ test('custom styles: custom properties, ::part() and the styles sheet all reach 
     section.locator(selector).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), property);
   expect(await style('[part~="area"]', 'border-top-left-radius')).toBe('12px'); // --dsf-radius
   expect(await style('[part~="action"]', 'border-top-left-radius')).toBe('999px'); // ::part(action)
-  expect(await style('[part~="action"]', 'text-transform')).toBe('uppercase'); // styles
+  // The example module sets `styles` right after the page inserts its markup: wait for it.
+  await expect.poll(() => style('[part~="action"]', 'text-transform')).toBe('uppercase'); // styles
 });
 
 test('the shared demo design (demo-styles.css) styles the shell and themes the fields', async ({ page }) => {

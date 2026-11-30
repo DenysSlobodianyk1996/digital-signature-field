@@ -23,6 +23,18 @@ test('reactive forms (dsfCva): drawing sets the bound form value to an SVG data 
   await expect(section.getByTestId('status')).toHaveText('valid');
 });
 
+test('template-driven forms (dsfCva ngModel): drawing sets the bound model to an SVG data URL', async ({ page }) => {
+  await page.goto('/');
+  const section = page.getByTestId('template-driven-forms');
+  await expect(section.getByTestId('value')).toHaveText('null');
+  await expect(section.getByTestId('status')).toHaveText('invalid');
+
+  await drawIn(page, section);
+
+  await expect(section.getByTestId('value')).toHaveText(/^data:image\/svg\+xml;base64,/);
+  await expect(section.getByTestId('status')).toHaveText('valid');
+});
+
 test('the shared demo design (demo-styles.css) styles the shell and themes the fields', async ({ page }) => {
   const failed: string[] = [];
   page.on('response', (response) => {

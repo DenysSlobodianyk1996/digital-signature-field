@@ -4,6 +4,8 @@ Angular 17 demo of the `<dsf-signature>` wrapper (`@digital-signature-field/angu
 
 Live: <https://denysslobodianyk1996.github.io/digital-signature-field/angular-17/>
 
+The page shell, cards and field theme come from the shared demo stylesheet ([`packages/demo-styles`](../../packages/demo-styles)), the first entry of `styles` in `angular.json`; `src/styles.css` holds only this demo's own rules. The app bar and footer are static in `src/index.html`, the app renders `main`.
+
 ## Run it
 
 From the repository root:
@@ -34,5 +36,5 @@ The production build warns that two `::part()` rules are skipped: that is Angula
 ## Tests
 
 - [`src/*.spec.ts`](src): the wrapper in CVA mode.
-- [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts): drawing sets the reactive-forms value.
+- [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts): drawing sets the reactive-forms value; the shared demo design styles the shell and themes the fields.
 - [`e2e/recipes.spec.ts`](e2e/recipes.spec.ts): the headless toolbar, dialog Save / Cancel, value previews, custom styles, and the top bar and RTL rail layouts.

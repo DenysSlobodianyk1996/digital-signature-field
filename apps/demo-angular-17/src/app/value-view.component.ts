@@ -15,7 +15,7 @@ import type { DsfSignatureValue } from '@digital-signature-field/angular';
       <output data-testid="value">{{ raw() }}</output>
     </details>
   `,
-  host: { class: 'value' },
+  host: { class: 'dsf-demo-value' },
 })
 export class ValueView {
   readonly value = input<DsfSignatureValue>(null);

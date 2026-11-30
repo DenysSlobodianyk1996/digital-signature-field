@@ -1,83 +1,147 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type ComponentProps, type ComponentType } from 'react';
 import { App } from '../App';
-import { DialogSection } from './DialogSection';
-import { FieldWithValue } from './FieldWithValue';
-import { HeadlessSection } from './HeadlessSection';
+import appCode from '../App.tsx?raw';
+import { CustomStyles } from '../examples/CustomStyles';
+import customStylesCode from '../examples/CustomStyles.tsx?raw';
+import customStylesCss from '../examples/custom-styles.css?raw';
+import { HeadlessToolbar } from '../examples/HeadlessToolbar';
+import headlessToolbarCode from '../examples/HeadlessToolbar.tsx?raw';
+import { PenOptions } from '../examples/PenOptions';
+import penOptionsCode from '../examples/PenOptions.tsx?raw';
+import { SideRail } from '../examples/SideRail';
+import sideRailCode from '../examples/SideRail.tsx?raw';
+import { SignatureDialog } from '../examples/SignatureDialog';
+import signatureDialogCode from '../examples/SignatureDialog.tsx?raw';
+import signatureInputCode from '../SignatureInput.tsx?raw';
+import { RecipeCard } from './RecipeCard';
 import { useElementEvent } from './useElementEvent';
 import { ValueView } from './ValueView';
 
-/** Extra sheet adopted into the field's shadow root through the `styles` property. */
-const FIELD_STYLES = `
-  [part~="guide"] { border-top-style: solid; }
-  [part~="action"] { text-transform: uppercase; letter-spacing: 0.04em; }
-`;
-
-/** The demo page: one section per recipe in docs/variants/. */
+/**
+ * The demo page: one card per recipe in docs/variants/. Each card is a shell (heading, description, value
+ * panel, Preview | Code toggle) around an example from src/examples/, whose source the code view shows.
+ */
 export function Demo() {
   return (
     <>
-      <DefaultSection />
-      <HeadlessSection />
+      <DefaultCard />
 
-      <section className="dsf-demo-card" data-testid="custom-styles">
-        <h2>Custom styles</h2>
-        <p>
-          Custom properties and <code>::part()</code> in the app's stylesheet (<code>.fancy-signature</code>), plus an
-          extra sheet through the <code>styles</code> property.
-        </p>
-        <FieldWithValue className="fancy-signature" styles={FIELD_STYLES} />
-      </section>
+      <ExampleCard
+        id="headless"
+        title="Headless with the app's own toolbar"
+        description={
+          <>
+            <code>actions="none"</code> hides the built-in bar. The buttons below call <code>undo()</code>,{' '}
+            <code>redo()</code> and <code>clear()</code>, and <code>dsf-history-change</code> enables them.
+          </>
+        }
+        example={HeadlessToolbar}
+        files={[{ name: 'HeadlessToolbar.tsx', code: headlessToolbarCode }]}
+      />
 
-      <DialogSection />
+      <ExampleCard
+        id="custom-styles"
+        title="Custom styles"
+        description={
+          <>
+            Custom properties and <code>::part()</code> in the app's stylesheet (<code>.fancy-signature</code>), plus
+            an extra sheet through the <code>styles</code> property.
+          </>
+        }
+        example={CustomStyles}
+        files={[
+          { name: 'CustomStyles.tsx', code: customStylesCode },
+          { name: 'custom-styles.css', code: customStylesCss },
+        ]}
+      />
 
-      <section className="dsf-demo-card" data-testid="pen-options">
-        <h2>Actions bar above, with pen options</h2>
-        <p>
-          <code>actions="color width undo redo clear"</code>, <code>actionsPosition="top"</code>,{' '}
-          <code>penColors</code> and <code>pressure</code>.
-        </p>
-        <FieldWithValue
-          actions="color width undo redo clear"
-          actionsPosition="top"
-          penColors={['#000', '#1a3fbf', '#b91c1c']}
-          pressure
-        />
-      </section>
+      <ExampleCard
+        id="dialog"
+        title="Preview + dialog"
+        description={
+          <>
+            The form shows the value as an <code>&lt;img&gt;</code>. The dialog edits a copy: <b>Save</b> copies it
+            into the form, <b>Cancel</b> discards it.
+          </>
+        }
+        example={SignatureDialog}
+        files={[{ name: 'SignatureDialog.tsx', code: signatureDialogCode }]}
+        image={false} // the example shows its own preview
+      />
 
-      <section className="dsf-demo-card" data-testid="side-rail">
-        <h2>Side rail, right to left</h2>
-        <p>
-          <code>actionsPosition="end"</code> with <code>dir="rtl"</code>: the rail moves to the left. Labels are
-          translated through <code>labels</code>.
-        </p>
-        <FieldWithValue
-          dir="rtl"
-          actions="undo redo clear"
-          actionsPosition="end"
-          labels={{ undo: 'בטל', redo: 'בצע שוב', clear: 'נקה' }}
-        />
-      </section>
+      <ExampleCard
+        id="pen-options"
+        title="Actions bar above, with pen options"
+        description={
+          <>
+            <code>actions="color width undo redo clear"</code>, <code>actionsPosition="top"</code>,{' '}
+            <code>penColors</code> and <code>pressure</code>.
+          </>
+        }
+        example={PenOptions}
+        files={[{ name: 'PenOptions.tsx', code: penOptionsCode }]}
+      />
+
+      <ExampleCard
+        id="side-rail"
+        title="Side rail, right to left"
+        description={
+          <>
+            <code>actionsPosition="end"</code> with <code>dir="rtl"</code>: the rail moves to the left. Labels are
+            translated through <code>labels</code>.
+          </>
+        }
+        example={SideRail}
+        files={[{ name: 'SideRail.tsx', code: sideRailCode }]}
+      />
     </>
   );
 }
 
+/** A card around an example that reports its value through `onChange`; the value panel shows it. */
+function ExampleCard({
+  example: Example,
+  image = true,
+  ...card
+}: Omit<ComponentProps<typeof RecipeCard>, 'children' | 'ref'> & {
+  example: ComponentType<{ onChange: (value: string | null) => void }>;
+  image?: boolean;
+}) {
+  const [value, setValue] = useState<string | null>(null);
+  return (
+    <RecipeCard {...card}>
+      <Example onChange={setValue} />
+      <ValueView value={value} image={image} />
+    </RecipeCard>
+  );
+}
+
 /** Variant 1: the README recipe (`App` + `SignatureInput`), unchanged, with its raw value. */
-function DefaultSection() {
+function DefaultCard() {
   const ref = useRef<HTMLElement>(null);
   const [value, setValue] = useState<string | null>(null);
 
-  // `change` bubbles, so the section hears the recipe's field without touching the recipe.
+  // The README recipe has no `onChange` of its own, but `change` bubbles, so the card hears its field.
   useElementEvent<{ value: string | null }>(ref, 'change', (detail) => setValue(detail.value));
 
   return (
-    <section className="dsf-demo-card" data-testid="default" ref={ref}>
-      <h2>Default</h2>
-      <p>
-        The default layout, actions bar below the drawing area, in a native form with <code>required</code>. This is
-        the README's React recipe.
-      </p>
+    <RecipeCard
+      id="default"
+      title="Default"
+      description={
+        <>
+          The default layout, actions bar below the drawing area, in a native form with <code>required</code>. This
+          is the README's React recipe.
+        </>
+      }
+      files={[
+        { name: 'App.tsx', code: appCode },
+        { name: 'SignatureInput.tsx', code: signatureInputCode },
+      ]}
+      ref={ref}
+    >
       <App />
       <ValueView value={value} image={false} />
-    </section>
+    </RecipeCard>
   );
 }

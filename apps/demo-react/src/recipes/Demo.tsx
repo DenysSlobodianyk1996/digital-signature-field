@@ -19,7 +19,7 @@ export function Demo() {
       <DefaultSection />
       <HeadlessSection />
 
-      <section data-testid="custom-styles">
+      <section className="dsf-demo-card" data-testid="custom-styles">
         <h2>Custom styles</h2>
         <p>
           Custom properties and <code>::part()</code> in the app's stylesheet (<code>.fancy-signature</code>), plus an
@@ -30,7 +30,7 @@ export function Demo() {
 
       <DialogSection />
 
-      <section data-testid="pen-options">
+      <section className="dsf-demo-card" data-testid="pen-options">
         <h2>Actions bar above, with pen options</h2>
         <p>
           <code>actions="color width undo redo clear"</code>, <code>actionsPosition="top"</code>,{' '}
@@ -44,7 +44,7 @@ export function Demo() {
         />
       </section>
 
-      <section data-testid="side-rail">
+      <section className="dsf-demo-card" data-testid="side-rail">
         <h2>Side rail, right to left</h2>
         <p>
           <code>actionsPosition="end"</code> with <code>dir="rtl"</code>: the rail moves to the left. Labels are
@@ -70,7 +70,7 @@ function DefaultSection() {
   useElementEvent<{ value: string | null }>(ref, 'change', (detail) => setValue(detail.value));
 
   return (
-    <section data-testid="default" ref={ref}>
+    <section className="dsf-demo-card" data-testid="default" ref={ref}>
       <h2>Default</h2>
       <p>
         The default layout, actions bar below the drawing area, in a native form with <code>required</code>. This is

@@ -51,6 +51,7 @@
     "serve": {
       "executor": "nx:run-commands",
       "continuous": true,
+      "dependsOn": ["^build"],
       "options": {
         "cwd": "{projectRoot}",
         "command": "ng serve"

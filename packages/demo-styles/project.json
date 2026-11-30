@@ -8,7 +8,7 @@
     "build": {
       "executor": "nx:run-commands",
       "outputs": ["{projectRoot}/dist"],
-      "inputs": ["{projectRoot}/src/**/*"],
+      "inputs": ["{projectRoot}/src/**/*", { "externalDependencies": ["sass"] }],
       "options": {
         "cwd": "{projectRoot}",
         "command": "sass --no-source-map src/index.scss dist/demo-styles.css"

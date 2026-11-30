@@ -8,7 +8,7 @@ app-root {
 /* The two bindings of the Default card, side by side. */
 .dsf-demo-cols > div {
   display: grid;
-  gap: 12px;
+  gap: var(--space-3);
   align-content: start;
 }
 

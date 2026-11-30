@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>digital-signature-field · Vue 3</title>
   </head>
-  <body>
-    <main>
-      <a class="all-demos" href="https://github.com/DenysSlobodianyk1996/digital-signature-field#demos"><span aria-hidden="true">←</span> All demos</a>
+  <body class="dsf-demo-page">
+    <header class="dsf-demo-appbar">
+      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field#demos"><span aria-hidden="true">←</span> All demos</a>
       <script>
         // On GitHub Pages each demo lives at <site>/<demo>/, so the demos index is one level up from the
         // demo's base. Served at the root (local dev) there is no index: the link keeps the README's demo list.
@@ -16,8 +16,17 @@
         })(document.currentScript.previousElementSibling, '%BASE_URL%');
       </script>
       <h1>digital-signature-field · Vue 3</h1>
-      <div id="app"></div>
-    </main>
+      <span class="dsf-demo-chip dsf-demo-chip--primary">Vue 3</span>
+      <span class="dsf-demo-spacer"></span>
+      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">GitHub</a>
+    </header>
+    <!-- The app mounts on the main column itself, so each recipe card is a direct child of its grid. -->
+    <main id="app" class="dsf-demo-main"></main>
+    <footer class="dsf-demo-footer">
+      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">GitHub</a>
+      <a href="https://www.npmjs.com/package/@digital-signature-field/element">npm · element</a>
+      <a href="https://www.npmjs.com/package/@digital-signature-field/angular">npm · angular</a>
+    </footer>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

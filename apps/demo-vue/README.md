@@ -19,6 +19,8 @@ pnpm nx e2e demo-vue       # Playwright smoke tests against the production build
 
 Setup worth copying: `isCustomElement` in [`vite.config.ts`](vite.config.ts) tells Vue the tag is a custom element, and [`src/digital-signature-field.d.ts`](src/digital-signature-field.d.ts) declares it in `GlobalComponents` so props and `$event` are type-checked.
 
+The page shell, cards and field theme come from the shared demo stylesheet ([`packages/demo-styles`](../../packages/demo-styles)), imported in [`src/main.ts`](src/main.ts) before [`src/styles.css`](src/styles.css), which holds only this demo's own rules. The app mounts on `<main class="dsf-demo-main">` in `index.html`, so each recipe card sits directly in the main column.
+
 ## What each section shows
 
 Every section shows the current value as an `<img>` preview (values are data URLs) and, under **Raw value**, the value itself.
@@ -34,6 +36,6 @@ Every section shows the current value as an `<img>` preview (values are data URL
 
 ## Tests
 
-- [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts): draw, undo, draw and submit in the Default section.
+- [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts): draw, undo, draw and submit in the Default section, and the shared demo design styling the shell and the fields.
 - [`e2e/recipes.spec.ts`](e2e/recipes.spec.ts): the headless toolbar, dialog Save / Cancel, value previews, custom styles, and the top bar and RTL rail layouts.
 - [`e2e/readme.spec.ts`](e2e/readme.spec.ts): fails if the root README's Vue recipe drifts from `App.vue`, the `GlobalComponents` declaration or the `isCustomElement` setting.

@@ -18,6 +18,8 @@ pnpm nx e2e demo-angular         # Playwright smoke tests against the production
 
 ## What each section shows
 
+The look comes from the shared demo stylesheet ([`packages/demo-styles`](../../packages/demo-styles)), first in the `styles` array of `angular.json`. The app bar and footer are static markup in [`src/index.html`](src/index.html); the app renders `main` with one card per section, and [`src/styles.css`](src/styles.css) holds only this demo's own rules.
+
 Every field shows its current value as an `<img>` preview (values are data URLs) and, under **Raw value**, the value itself ([`value-view.ts`](src/app/value-view.ts)).
 
 | Section | Variant | What it demonstrates | Source |
@@ -32,5 +34,5 @@ Every field shows its current value as an `<img>` preview (values are data URLs)
 ## Tests
 
 - [`src/*.spec.ts`](src): the wrapper's inputs, outputs, methods and form bindings.
-- [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts): drawing sets the signal-forms and reactive-forms values.
+- [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts): drawing sets the signal-forms and reactive-forms values; the shared demo stylesheet loads and styles the page.
 - [`e2e/recipes.spec.ts`](e2e/recipes.spec.ts): the headless toolbar, dialog Save / Cancel, value previews, custom styles, and the top bar and RTL rail layouts.

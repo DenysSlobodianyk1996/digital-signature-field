@@ -1,0 +1,37 @@
+// The Pages landing: a grid of demo cards. The description span is aria-hidden so each link's
+// accessible name stays the bare framework name.
+.dsf-demo-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-4);
+
+  a {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-5);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+    box-shadow: var(--elevation-1);
+    color: var(--on-surface);
+    text-decoration: none;
+
+    &:hover {
+      background: var(--well);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+  }
+
+  strong {
+    font-size: 18px;
+    color: var(--primary);
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 14px;
+  }
+}

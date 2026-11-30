@@ -26,6 +26,8 @@ A hand-drawn signature as a real form field: a framework-free web component (`<d
 
 All five are deployed as one GitHub Pages site ([index](https://denysslobodianyk1996.github.io/digital-signature-field/)) on every push to `main` (`.github/workflows/pages.yml`, ADR-0010).
 
+Demo design: all demos share one look, defined in the [Design System](https://claude.ai/artifact/3ajM4wBAPyRiv7viBm8Yfk) (private) and built from [`packages/demo-styles`](packages/demo-styles) (ADR-0012); [`packages/demo-styles/README.md`](packages/demo-styles/README.md) is the in-repo, public reference.
+
 ## Packages
 
 | Package | What | Peer deps |

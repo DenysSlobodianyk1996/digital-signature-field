@@ -21,77 +21,96 @@ const FIELD_STYLES = `
   imports: [DsfSignature, FormField, ReactiveFormsModule, ValueView, HeadlessSection, DialogSection],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h1>digital-signature-field · Angular</h1>
+    <main class="dsf-demo-main">
+      <p class="dsf-demo-intro">
+        Latest Angular: the <code>&lt;dsf-signature&gt;</code> wrapper bound with signal forms and with reactive forms, no extra directive.
+      </p>
+      <section class="dsf-demo-card" data-testid="default">
+        <h2>Default</h2>
+        <p>The default layout, actions bar below the drawing area, bound to a required form control two ways.</p>
+        <div class="dsf-demo-cols">
+          <div data-testid="signal-forms">
+            <h3>Signal forms <code>[formField]</code></h3>
+            <dsf-signature [formField]="signatureForm.signature" />
+            <p>
+              Status:
+              <span
+                class="dsf-demo-chip"
+                [class.dsf-demo-chip--valid]="signatureForm.signature().valid()"
+                [class.dsf-demo-chip--invalid]="!signatureForm.signature().valid()"
+                data-testid="status"
+                >{{ signatureForm.signature().valid() ? 'valid' : 'invalid' }}</span
+              >
+            </p>
+            <app-value-view [value]="signatureForm.signature().value()" />
+          </div>
 
-    <section data-testid="default">
-      <h2>Default</h2>
-      <p>The default layout, actions bar below the drawing area, bound to a required form control two ways.</p>
-      <div class="side-by-side">
-        <div data-testid="signal-forms">
-          <h3>Signal forms <code>[formField]</code></h3>
-          <dsf-signature [formField]="signatureForm.signature" />
-          <p>
-            Status: <span data-testid="status">{{ signatureForm.signature().valid() ? 'valid' : 'invalid' }}</span>
-          </p>
-          <app-value-view [value]="signatureForm.signature().value()" />
+          <div data-testid="reactive-forms">
+            <h3>Reactive forms <code>formControlName</code></h3>
+            <form [formGroup]="group">
+              <dsf-signature formControlName="signature" />
+            </form>
+            <p>
+              Status:
+              <span
+                class="dsf-demo-chip"
+                [class.dsf-demo-chip--valid]="reactiveStatus() === 'valid'"
+                [class.dsf-demo-chip--invalid]="reactiveStatus() === 'invalid'"
+                data-testid="status"
+                >{{ reactiveStatus() }}</span
+              >
+            </p>
+            <app-value-view [value]="reactiveValue()" />
+          </div>
         </div>
+      </section>
 
-        <div data-testid="reactive-forms">
-          <h3>Reactive forms <code>formControlName</code></h3>
-          <form [formGroup]="group">
-            <dsf-signature formControlName="signature" />
-          </form>
-          <p>Status: <span data-testid="status">{{ reactiveStatus() }}</span></p>
-          <app-value-view [value]="reactiveValue()" />
-        </div>
-      </div>
-    </section>
+      <app-headless-section />
 
-    <app-headless-section />
+      <section class="dsf-demo-card" data-testid="custom-styles">
+        <h2>Custom styles</h2>
+        <p>
+          Custom properties and <code>::part()</code> in the app's stylesheet (<code>.fancy-signature</code>), plus an
+          extra sheet through the <code>styles</code> input.
+        </p>
+        <dsf-signature class="fancy-signature" [styles]="fieldStyles" [(value)]="styledValue" />
+        <app-value-view [value]="styledValue()" />
+      </section>
 
-    <section data-testid="custom-styles">
-      <h2>Custom styles</h2>
-      <p>
-        Custom properties and <code>::part()</code> in the app's stylesheet (<code>.fancy-signature</code>), plus an
-        extra sheet through the <code>styles</code> input.
-      </p>
-      <dsf-signature class="fancy-signature" [styles]="fieldStyles" [(value)]="styledValue" />
-      <app-value-view [value]="styledValue()" />
-    </section>
+      <app-dialog-section />
 
-    <app-dialog-section />
+      <section class="dsf-demo-card" data-testid="pen-options">
+        <h2>Actions bar above, with pen options</h2>
+        <p>
+          <code>actions="color width undo redo clear"</code>, <code>actionsPosition="top"</code>,
+          <code>[penColors]</code> and <code>pressure</code>.
+        </p>
+        <dsf-signature
+          actions="color width undo redo clear"
+          actionsPosition="top"
+          [penColors]="penColors"
+          pressure
+          [(value)]="penOptionsValue"
+        />
+        <app-value-view [value]="penOptionsValue()" />
+      </section>
 
-    <section data-testid="pen-options">
-      <h2>Actions bar above, with pen options</h2>
-      <p>
-        <code>actions="color width undo redo clear"</code>, <code>actionsPosition="top"</code>,
-        <code>[penColors]</code> and <code>pressure</code>.
-      </p>
-      <dsf-signature
-        actions="color width undo redo clear"
-        actionsPosition="top"
-        [penColors]="penColors"
-        pressure
-        [(value)]="penOptionsValue"
-      />
-      <app-value-view [value]="penOptionsValue()" />
-    </section>
-
-    <section data-testid="side-rail">
-      <h2>Side rail, right to left</h2>
-      <p>
-        <code>actionsPosition="end"</code> with <code>dir="rtl"</code>: the rail moves to the left. Labels are
-        translated through <code>[labels]</code>.
-      </p>
-      <dsf-signature
-        dir="rtl"
-        actions="undo redo clear"
-        actionsPosition="end"
-        [labels]="hebrewLabels"
-        [(value)]="sideRailValue"
-      />
-      <app-value-view [value]="sideRailValue()" />
-    </section>
+      <section class="dsf-demo-card" data-testid="side-rail">
+        <h2>Side rail, right to left</h2>
+        <p>
+          <code>actionsPosition="end"</code> with <code>dir="rtl"</code>: the rail moves to the left. Labels are
+          translated through <code>[labels]</code>.
+        </p>
+        <dsf-signature
+          dir="rtl"
+          actions="undo redo clear"
+          actionsPosition="end"
+          [labels]="hebrewLabels"
+          [(value)]="sideRailValue"
+        />
+        <app-value-view [value]="sideRailValue()" />
+      </section>
+    </main>
   `,
 })
 export class App {

@@ -3,6 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "dependencies": {
+    "@digital-signature-field/demo-styles": "workspace:*"
+  },
   "devDependencies": {
     "@playwright/test": "1.65.1"
   }

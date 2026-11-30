@@ -34,6 +34,9 @@ importers:
       playwright:
         specifier: 1.65.1
         version: 1.65.1
+      sass:
+        specifier: ^1.108.2
+        version: 1.108.2
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -67,6 +70,9 @@ importers:
       '@digital-signature-field/angular':
         specifier: workspace:*
         version: link:../../packages/angular/dist
+      '@digital-signature-field/demo-styles':
+        specifier: workspace:*
+        version: link:../../packages/demo-styles
       '@digital-signature-field/element':
         specifier: workspace:*
         version: link:../../packages/element
@@ -125,6 +131,9 @@ importers:
       '@digital-signature-field/angular':
         specifier: workspace:*
         version: link:../../packages/angular/dist
+      '@digital-signature-field/demo-styles':
+        specifier: workspace:*
+        version: link:../../packages/demo-styles
       '@digital-signature-field/element':
         specifier: workspace:*
         version: link:../../packages/element
@@ -177,6 +186,9 @@ importers:
 
   apps/demo-html:
     dependencies:
+      '@digital-signature-field/demo-styles':
+        specifier: workspace:*
+        version: link:../../packages/demo-styles
       '@digital-signature-field/element':
         specifier: workspace:*
         version: link:../../packages/element
@@ -187,6 +199,9 @@ importers:
 
   apps/demo-react:
     dependencies:
+      '@digital-signature-field/demo-styles':
+        specifier: workspace:*
+        version: link:../../packages/demo-styles
       '@digital-signature-field/element':
         specifier: workspace:*
         version: link:../../packages/element
@@ -212,6 +227,9 @@ importers:
 
   apps/demo-vue:
     dependencies:
+      '@digital-signature-field/demo-styles':
+        specifier: workspace:*
+        version: link:../../packages/demo-styles
       '@digital-signature-field/element':
         specifier: workspace:*
         version: link:../../packages/element
@@ -236,6 +254,10 @@ importers:
         version: 3.3.14(typescript@6.0.3)
 
   apps/site:
+    dependencies:
+      '@digital-signature-field/demo-styles':
+        specifier: workspace:*
+        version: link:../../packages/demo-styles
     devDependencies:
       '@playwright/test':
         specifier: 1.65.1
@@ -284,6 +306,8 @@ importers:
         specifier: ~0.14.4
         version: 0.14.10
     publishDirectory: dist
+
+  packages/demo-styles: {}
 
   packages/element:
     devDependencies:

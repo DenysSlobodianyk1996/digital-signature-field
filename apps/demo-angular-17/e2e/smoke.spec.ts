@@ -22,3 +22,39 @@ test('reactive forms (dsfCva): drawing sets the bound form value to an SVG data 
   await expect(section.getByTestId('value')).toHaveText(/^data:image\/svg\+xml;base64,/);
   await expect(section.getByTestId('status')).toHaveText('valid');
 });
+
+test('the shared demo design (demo-styles.css) styles the shell and themes the fields', async ({ page }) => {
+  const failed: string[] = [];
+  page.on('response', (response) => {
+    if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
+  });
+  await page.goto('/');
+  const css = (locator: Locator, property: string) =>
+    locator.first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), property);
+
+  expect(failed).toEqual([]);
+  expect(await css(page.locator('body'), 'background-color')).toBe('rgb(142, 142, 149)'); // canvas
+  const appBar = page.getByRole('banner');
+  await expect(appBar.getByRole('heading', { level: 1 })).toHaveText('digital-signature-field · Angular 17');
+  await expect(appBar.getByRole('link', { name: 'All demos' })).toBeVisible();
+  await expect(appBar.getByRole('link', { name: 'GitHub' })).toBeVisible();
+  expect(await css(appBar, 'position')).toBe('sticky');
+  expect(await css(appBar, 'background-color')).toBe('rgb(38, 38, 44)'); // bar
+  expect(await css(page.getByRole('main').getByTestId('default'), 'background-color')).toBe('rgb(232, 232, 235)'); // surface
+  // The form status is a chip: invalid (error container) until the required field has a value.
+  const reactive = page.getByTestId('reactive-forms');
+  const status = reactive.getByTestId('status');
+  await expect(status).toHaveText('invalid');
+  expect(await css(status, 'background-color')).toBe('rgb(246, 212, 212)');
+  await drawIn(page, reactive);
+  await expect(status).toHaveText('valid');
+  expect(await css(status, 'background-color')).toBe('rgb(205, 232, 209)'); // success container
+  // The field is themed globally through --dsf-*, the custom-styles recipe keeps its own look.
+  expect(await css(page.getByTestId('default').locator('[part~="area"]'), 'background-color')).toBe(
+    'rgb(245, 245, 247)', // well
+  );
+  expect(await css(page.getByTestId('custom-styles').locator('[part~="area"]'), 'background-color')).toBe(
+    'rgb(248, 250, 255)',
+  );
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' })).toBeVisible();
+});

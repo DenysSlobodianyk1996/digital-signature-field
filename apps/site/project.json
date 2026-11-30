@@ -8,6 +8,7 @@
   "targets": {
     "build-pages": {
       "executor": "nx:run-commands",
+      "dependsOn": ["demo-styles:build"],
       "outputs": ["{projectRoot}/dist"],
       "cache": false,
       "options": {

@@ -14,7 +14,7 @@ pnpm nx serve demo-html   # builds, then serves dist/ at http://localhost:4339
 pnpm nx e2e demo-html     # Playwright smoke tests against dist/ (port 4339)
 ```
 
-`nx build demo-html` builds the element package first, then copies `src/` and `packages/element/dist` (as `dist/element/`) into `apps/demo-html/dist`. `main.js` imports `./element/index.js`, and the page loads everything by relative URL, so `dist/` works from any static server under any path. `DSF_DEMO_BASE=/some/path/` serves and tests it under a sub-path; GitHub Pages uses `/digital-signature-field/html/`.
+`nx build demo-html` builds the element package and the shared demo stylesheet first, then copies `src/`, `packages/element/dist` (as `dist/element/`) and `packages/demo-styles/dist/demo-styles.css` into `apps/demo-html/dist`. The page shell, cards and field theme come from that stylesheet ([`packages/demo-styles`](../../packages/demo-styles)); `src/styles.css` holds only this demo's own rules. `main.js` imports `./element/index.js`, and the page loads everything by relative URL, so `dist/` works from any static server under any path. `DSF_DEMO_BASE=/some/path/` serves and tests it under a sub-path; GitHub Pages uses `/digital-signature-field/html/`.
 
 ## On a real page
 

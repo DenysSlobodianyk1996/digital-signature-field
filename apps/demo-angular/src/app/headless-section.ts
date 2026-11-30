@@ -9,17 +9,19 @@ import { ValueView } from './value-view';
   imports: [DsfSignature, ValueView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section data-testid="headless">
+    <section class="dsf-demo-card" data-testid="headless">
       <h2>Headless with the app's own toolbar</h2>
       <p>
         <code>actions="none"</code> hides the built-in bar. The buttons below call <code>undo()</code>,
         <code>redo()</code> and <code>clear()</code> on the component, and <code>(historyChange)</code> enables them.
       </p>
       <dsf-signature #sig actions="none" [(value)]="value" (historyChange)="history.set($event)" />
-      <div class="toolbar" role="toolbar" aria-label="Signature">
+      <div class="dsf-demo-row" role="toolbar" aria-label="Signature">
         <button type="button" (click)="sig.undo()" [disabled]="!history().canUndo">Undo</button>
         <button type="button" (click)="sig.redo()" [disabled]="!history().canRedo">Redo</button>
-        <button type="button" (click)="sig.clear()" [disabled]="history().empty">Start over</button>
+        <button type="button" (click)="sig.clear()" class="dsf-demo-btn--outlined" [disabled]="history().empty">
+          Start over
+        </button>
       </div>
       <app-value-view [value]="value()" />
     </section>

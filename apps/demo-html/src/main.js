@@ -25,7 +25,7 @@ function followValue(field) {
   const sig = form.querySelector('digital-signature-field');
   const preview = document.querySelector('#consent-preview');
   const submitted = document.querySelector('#consent-submitted');
-  const raw = form.closest('section').querySelector('.value output');
+  const raw = form.closest('section').querySelector('.dsf-demo-value output');
 
   sig.labels = { clear: 'Start over' };
   sig.addEventListener('change', (e) => {

@@ -1,0 +1,136 @@
+// <dsf-demo-code> (src/demo-code.ts): the Preview | Code toggle of a recipe card. It wraps the card's
+// content; its shadow parts are styled here, its slotted children by the card rules (light DOM).
+dsf-demo-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+
+  // The card description, now inside the header slot instead of directly in the card.
+  > p[slot='header'] {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  // Bare buttons and images of a recipe, as directly in a card.
+  > button,
+  > img {
+    justify-self: start;
+  }
+
+  > img {
+    max-width: 200px;
+    background: var(--well);
+    border-radius: var(--radius-s);
+  }
+}
+
+dsf-demo-code::part(header) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+dsf-demo-code::part(heading) {
+  display: grid;
+  gap: var(--space-1);
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+dsf-demo-code::part(preview) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+// Segmented pill toggle: Preview | Code.
+dsf-demo-code::part(toggle) {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--outline);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+dsf-demo-code::part(toggle-button),
+dsf-demo-code::part(tab),
+dsf-demo-code::part(copy) {
+  font: 500 14px/20px var(--font-sans);
+  height: 32px;
+  padding: 0 var(--space-4);
+  border: none;
+  background: transparent;
+  color: var(--on-surface);
+  cursor: pointer;
+}
+
+dsf-demo-code::part(toggle-button pressed) {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+dsf-demo-code::part(code) {
+  display: block;
+  min-width: 0;
+  background: var(--surface-2);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+dsf-demo-code::part(code-bar) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--outline-variant);
+}
+
+dsf-demo-code::part(tabs) {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  gap: var(--space-1);
+}
+
+dsf-demo-code::part(tab) {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  border-radius: var(--radius-full);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+dsf-demo-code::part(tab selected) {
+  background: var(--surface);
+  color: var(--on-surface);
+}
+
+dsf-demo-code::part(copy) {
+  flex: none;
+  border-radius: var(--radius-full);
+  color: var(--primary);
+}
+
+dsf-demo-code::part(toggle-button):focus-visible,
+dsf-demo-code::part(tab):focus-visible,
+dsf-demo-code::part(copy):focus-visible,
+dsf-demo-code::part(pre):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+// Plain text, no wrapping: long lines scroll inside the panel instead of widening the card.
+dsf-demo-code::part(pre) {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  font: 13px/20px var(--font-mono);
+  color: var(--on-surface);
+  white-space: pre;
+  tab-size: 2;
+}

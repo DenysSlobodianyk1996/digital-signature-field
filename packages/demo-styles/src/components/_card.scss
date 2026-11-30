@@ -1,0 +1,108 @@
+// One recipe per card. The bare elements a README recipe renders (form, img, output, details, dialog)
+// are styled from here, so the recipe files need no classes.
+.dsf-demo-card {
+  background: var(--surface);
+  border-radius: var(--radius-l);
+  padding: var(--space-6);
+  box-shadow: var(--elevation-1);
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+
+  @media (max-width: 600px) {
+    padding: var(--space-4);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+
+  > p {
+    margin: -8px 0 0;
+    color: var(--muted);
+  }
+
+  code {
+    font: 13px/20px var(--font-mono);
+    background: var(--surface-2);
+    padding: 1px 6px;
+    border-radius: 6px;
+  }
+
+  a {
+    color: var(--primary);
+  }
+
+  form {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  form > button,
+  form > img,
+  > button {
+    justify-self: start;
+  }
+
+  form > img {
+    max-width: 200px;
+    background: var(--well);
+    border-radius: var(--radius-s);
+  }
+
+  output {
+    display: block;
+    font: 12px/17px var(--font-mono);
+    word-break: break-all;
+    color: var(--muted);
+    max-height: 8em;
+    overflow: auto;
+  }
+
+  // The submitted value, directly in the form: a tonal panel like the value panel.
+  form > output {
+    background: var(--surface-2);
+    border-radius: var(--radius-m);
+    padding: 12px var(--space-4);
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  details > output {
+    margin-top: var(--space-2);
+  }
+
+  dialog {
+    width: min(560px, calc(100vw - 32px));
+    box-sizing: border-box;
+    border: none;
+    border-radius: var(--radius-l);
+    padding: var(--space-6);
+    background: var(--surface);
+    color: var(--on-surface);
+    box-shadow: var(--elevation-1);
+
+    &[open] {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    &::backdrop {
+      background: rgb(21 22 27 / 0.5);
+    }
+  }
+}

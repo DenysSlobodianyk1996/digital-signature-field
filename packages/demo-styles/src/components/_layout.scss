@@ -1,0 +1,62 @@
+// The centred column, the intro line and the footer (the only text straight on canvas).
+.dsf-demo-main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6) 48px;
+  display: grid;
+  gap: var(--space-5);
+
+  @media (max-width: 600px) {
+    padding-inline: var(--space-4);
+  }
+}
+
+.dsf-demo-intro {
+  margin: 0 4px;
+  color: var(--on-canvas);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.dsf-demo-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+  padding: var(--space-2) var(--space-4) var(--space-6);
+  font-size: 14px;
+
+  a {
+    color: var(--on-canvas);
+    font-weight: 500;
+  }
+}
+
+// Side-by-side variants (stack below about 600px) and their column labels.
+.dsf-demo-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.dsf-demo-overline {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+// A row of buttons and chips; `--end` aligns it to the end (dialog Cancel / Save).
+.dsf-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dsf-demo-row--end {
+  justify-content: flex-end;
+}

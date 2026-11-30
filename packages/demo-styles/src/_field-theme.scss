@@ -1,0 +1,16 @@
+// Theme for <digital-signature-field>, set once on :root and inherited into the element. Not on a
+// `digital-signature-field { … }` rule: that would beat the values a recipe sets on an ancestor (the
+// Angular wrapper host carries `.fancy-signature`). `--dsf-border` and `--dsf-focus-ring` are border /
+// outline shorthands, not colours.
+:root {
+  --dsf-area-bg: var(--well);
+  --dsf-border: 1px solid var(--outline);
+  --dsf-radius: var(--radius-m);
+  --dsf-guide-color: var(--outline-variant);
+  --dsf-button-color: var(--primary);
+  --dsf-button-bg: transparent;
+  --dsf-button-hover-bg: var(--primary-container);
+  --dsf-focus-ring: 2px solid var(--primary);
+  --dsf-invalid-color: var(--error);
+  --dsf-height: var(--field-height);
+}

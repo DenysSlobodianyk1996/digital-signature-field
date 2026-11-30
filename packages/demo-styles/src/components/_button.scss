@@ -1,0 +1,52 @@
+// Pill buttons. Inside a card the variant comes from the markup (a form's submit is filled, every other
+// bare button tonal); those defaults sit in :where() so the explicit modifiers always win over them.
+%dsf-demo-btn {
+  font: 500 14px/20px var(--font-sans);
+  height: 40px;
+  padding: 0 20px;
+  border-radius: var(--radius-full);
+  border: 1px solid transparent;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  cursor: pointer;
+}
+
+%dsf-demo-btn-filled {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+:where(.dsf-demo-card) button {
+  @extend %dsf-demo-btn;
+}
+
+:where(.dsf-demo-card form) button:where(:not([type='button'], [type='reset'])) {
+  @extend %dsf-demo-btn-filled;
+}
+
+.dsf-demo-btn {
+  @extend %dsf-demo-btn;
+}
+
+.dsf-demo-btn--filled {
+  @extend %dsf-demo-btn-filled;
+}
+
+.dsf-demo-btn--outlined {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--outline);
+}
+
+:where(.dsf-demo-card) button,
+.dsf-demo-btn {
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}

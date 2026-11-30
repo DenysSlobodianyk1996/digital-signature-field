@@ -1,0 +1,27 @@
+// States and labels, never clickable. Neutral = untouched / required.
+.dsf-demo-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 500;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+.dsf-demo-chip--primary {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+
+.dsf-demo-chip--valid {
+  background: var(--success-container);
+  color: var(--success);
+}
+
+.dsf-demo-chip--invalid {
+  background: var(--error-container);
+  color: var(--error);
+}

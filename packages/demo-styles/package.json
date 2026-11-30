@@ -1,0 +1,9 @@
+{
+  "name": "@digital-signature-field/demo-styles",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./demo-styles.css": "./dist/demo-styles.css"
+  }
+}

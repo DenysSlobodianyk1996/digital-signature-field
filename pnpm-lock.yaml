@@ -34,6 +34,9 @@ importers:
       playwright:
         specifier: 1.65.1
         version: 1.65.1
+      sass:
+        specifier: ^1.108.2
+        version: 1.108.2
       typescript:
         specifier: ~6.0.3
         version: 6.0.3
@@ -177,6 +180,9 @@ importers:
 
   apps/demo-html:
     dependencies:
+      '@digital-signature-field/demo-styles':
+        specifier: workspace:*
+        version: link:../../packages/demo-styles
       '@digital-signature-field/element':
         specifier: workspace:*
         version: link:../../packages/element
@@ -284,6 +290,8 @@ importers:
         specifier: ~0.14.4
         version: 0.14.10
     publishDirectory: dist
+
+  packages/demo-styles: {}
 
   packages/element:
     devDependencies:

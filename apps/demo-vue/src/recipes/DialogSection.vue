@@ -21,7 +21,7 @@ function save() {
 </script>
 
 <template>
-  <section data-testid="dialog">
+  <section class="dsf-demo-card" data-testid="dialog">
     <h2>Preview + dialog</h2>
     <p>
       The form shows the value as an <code>&lt;img&gt;</code>. The dialog edits a copy: <b>Save</b> copies it into the
@@ -33,9 +33,9 @@ function save() {
     <dialog ref="dialog" aria-labelledby="vue-dialog-title">
       <h3 id="vue-dialog-title">Sign here</h3>
       <digital-signature-field :value="draft" @change="draft = $event.detail.value" />
-      <div class="toolbar">
-        <button type="button" @click="dialog?.close()">Cancel</button>
-        <button type="button" @click="save">Save</button>
+      <div class="dsf-demo-row dsf-demo-row--end">
+        <button type="button" class="dsf-demo-btn--outlined" @click="dialog?.close()">Cancel</button>
+        <button type="button" class="dsf-demo-btn--filled" @click="save">Save</button>
       </div>
     </dialog>
   </section>

@@ -24,7 +24,12 @@ function onDefaultChange(event: Event) {
 </script>
 
 <template>
-  <section data-testid="default" @change="onDefaultChange">
+  <p class="dsf-demo-intro">
+    Vue 3 with Vite: the element is a native custom element, bound with <code>:value</code>, <code>.prop</code> and
+    <code>@change</code>.
+  </p>
+
+  <section class="dsf-demo-card" data-testid="default" @change="onDefaultChange">
     <h2>Default</h2>
     <p>
       The default layout, actions bar below the drawing area, in a native form with <code>required</code>. This is the
@@ -36,7 +41,7 @@ function onDefaultChange(event: Event) {
 
   <HeadlessSection />
 
-  <section data-testid="custom-styles">
+  <section class="dsf-demo-card" data-testid="custom-styles">
     <h2>Custom styles</h2>
     <p>
       Custom properties and <code>::part()</code> in the app's stylesheet (<code>.fancy-signature</code>), plus an extra
@@ -52,7 +57,7 @@ function onDefaultChange(event: Event) {
 
   <DialogSection />
 
-  <section data-testid="pen-options">
+  <section class="dsf-demo-card" data-testid="pen-options">
     <h2>Actions bar above, with pen options</h2>
     <p>
       <code>actions="color width undo redo clear"</code>, <code>actions-position="top"</code>,
@@ -68,7 +73,7 @@ function onDefaultChange(event: Event) {
     <ValueView :value="penOptionsValue" />
   </section>
 
-  <section data-testid="side-rail">
+  <section class="dsf-demo-card" data-testid="side-rail">
     <h2>Side rail, right to left</h2>
     <p>
       <code>actions-position="end"</code> with <code>dir="rtl"</code>: the rail moves to the left. Labels are translated

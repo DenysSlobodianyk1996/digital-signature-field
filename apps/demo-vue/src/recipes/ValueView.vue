@@ -4,7 +4,7 @@ withDefaults(defineProps<{ value: string | null; image?: boolean }>(), { image: 
 </script>
 
 <template>
-  <div class="value">
+  <div class="dsf-demo-value">
     <img v-if="image && value" :src="value" alt="Signature preview" />
     <details>
       <summary>Raw value</summary>

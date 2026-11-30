@@ -21,6 +21,9 @@ const FIELD_STYLES = `
   imports: [DsfSignature, DsfSignatureCva, ReactiveFormsModule, ValueView, HeadlessSection, DialogSection],
   template: `
     <main class="dsf-demo-main">
+      <p class="dsf-demo-intro">
+        Angular 17: the <code>&lt;dsf-signature&gt;</code> wrapper bound to reactive forms through CVA mode (<code>dsfCva</code>).
+      </p>
       <section class="dsf-demo-card" data-testid="default">
         <h2>Default</h2>
         <p>The default layout, actions bar below the drawing area, bound to a required reactive form control.</p>

@@ -22,6 +22,9 @@ const FIELD_STYLES = `
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="dsf-demo-main">
+      <p class="dsf-demo-intro">
+        Latest Angular: the <code>&lt;dsf-signature&gt;</code> wrapper bound with signal forms and with reactive forms, no extra directive.
+      </p>
       <section class="dsf-demo-card" data-testid="default">
         <h2>Default</h2>
         <p>The default layout, actions bar below the drawing area, bound to a required form control two ways.</p>

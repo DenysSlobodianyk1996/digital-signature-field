@@ -41,6 +41,7 @@ async function expectDesign(page: Page): Promise<void> {
   expect(await css(appBar, 'background-color')).toBe('rgb(38, 38, 44)'); // bar
   await expect(appBar.getByRole('link', { name: 'GitHub' })).toBeVisible();
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' })).toBeVisible();
+  await expect(page.locator('.dsf-demo-intro')).toBeVisible();
 }
 
 test('the site root links every demo', async ({ page }) => {
@@ -96,6 +97,22 @@ for (const demo of demos) {
         await expect(page).toHaveURL(/\/digital-signature-field\/$/);
         await expect(page.getByRole('heading', { level: 1, name: 'digital-signature-field · demos' })).toBeVisible();
       }
+    });
+
+    test('has the shared page structure: app bar, intro, cards with value panels, footer', async ({ page }) => {
+      await page.goto(`./${demo.path}/`);
+      await expectDemo(page, demo.heading);
+      await expectDesign(page);
+      const appBar = page.getByRole('banner');
+      await expect(appBar.getByRole('link', { name: 'All demos' })).toBeVisible();
+      await expect(appBar.locator('.dsf-demo-chip--primary')).toBeVisible();
+      const main = page.getByRole('main');
+      await expect(main.locator('.dsf-demo-intro')).toBeVisible();
+      await expect(main.locator('.dsf-demo-card').first()).toBeVisible();
+      await expect(main.locator('.dsf-demo-card .dsf-demo-value').first()).toBeVisible();
+      const footer = page.getByRole('contentinfo');
+      await expect(footer.getByRole('link', { name: 'npm · element' })).toBeVisible();
+      await expect(footer.getByRole('link', { name: 'npm · angular' })).toBeVisible();
     });
 
     test('refreshing a deep link still loads the demo', async ({ page }) => {

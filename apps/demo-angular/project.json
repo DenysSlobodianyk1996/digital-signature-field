@@ -5,8 +5,19 @@
   "sourceRoot": "apps/demo-angular/src",
   "tags": ["scope:demo", "type:angular"],
   "targets": {
+    "example-sources": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["{projectRoot}/src/app/examples/**/*", "{workspaceRoot}/tools/example-sources.mjs"],
+      "outputs": ["{projectRoot}/src/app/example-sources.generated.ts"],
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "node ../../tools/example-sources.mjs src/app/examples src/app/example-sources.generated.ts"
+      }
+    },
     "build": {
       "executor": "nx:run-commands",
+      "dependsOn": ["^build", "example-sources"],
       "outputs": ["{projectRoot}/dist"],
       "inputs": ["production", "^production", { "env": "DSF_DEMO_BASE" }],
       "options": {
@@ -16,6 +27,7 @@
     },
     "typecheck": {
       "executor": "nx:run-commands",
+      "dependsOn": ["^build", "example-sources"],
       "options": {
         "cwd": "{projectRoot}",
         "commands": [
@@ -35,6 +47,7 @@
     },
     "test": {
       "executor": "nx:run-commands",
+      "dependsOn": ["^build", "example-sources"],
       "options": {
         "cwd": "{projectRoot}",
         "command": "ng test"
@@ -51,10 +64,14 @@
     "serve": {
       "executor": "nx:run-commands",
       "continuous": true,
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "example-sources"],
       "options": {
         "cwd": "{projectRoot}",
-        "command": "ng serve"
+        "commands": [
+          "node ../../tools/example-sources.mjs src/app/examples src/app/example-sources.generated.ts --watch",
+          "ng serve"
+        ],
+        "parallel": true
       }
     }
   }

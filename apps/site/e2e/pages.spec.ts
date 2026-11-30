@@ -127,7 +127,7 @@ for (const demo of demos) {
 
 // The Preview | Code toggle (<dsf-demo-code>) under the sub-path: the HTML demo fetches its example files by
 // relative URL, so a base-path mistake shows up as an empty code view.
-for (const demo of demos.filter((d) => ['html', 'react'].includes(d.path))) {
+for (const demo of demos.filter((d) => ['html', 'react', 'vue', 'angular'].includes(d.path))) {
   test(`/${demo.path}/: a recipe card switches to Code and shows its source`, async ({ page }) => {
     const failed = failedRequests(page);
     await page.goto(`./${demo.path}/`);

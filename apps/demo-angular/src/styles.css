@@ -5,6 +5,17 @@ app-root {
   display: block;
 }
 
+/* An example component (src/app/examples/) lays out its content like a card body. */
+.dsf-demo-example {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.dsf-demo-example > button {
+  justify-self: start;
+}
+
 /* The two bindings of the Default card, side by side. */
 .dsf-demo-cols > div {
   display: grid;
@@ -14,23 +25,4 @@ app-root {
 
 .dsf-demo-cols p {
   margin: 0;
-}
-
-/* Custom styles recipe: custom properties on the host, ::part() on the element inside it. */
-.fancy-signature {
-  --dsf-height: 160px;
-  --dsf-border: 2px solid #1a3fbf;
-  --dsf-radius: 12px;
-  --dsf-area-bg: #f8faff;
-  --dsf-guide-color: #93a5e6;
-  --dsf-button-color: #1a3fbf;
-  --dsf-focus-ring: 3px solid #f59e0b;
-}
-
-.fancy-signature digital-signature-field::part(ink) {
-  filter: drop-shadow(0 1px 0 rgb(26 63 191 / 0.25));
-}
-
-.fancy-signature digital-signature-field::part(action) {
-  border-radius: 999px;
 }

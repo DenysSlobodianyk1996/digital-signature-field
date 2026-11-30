@@ -70,6 +70,9 @@ importers:
       '@digital-signature-field/angular':
         specifier: workspace:*
         version: link:../../packages/angular/dist
+      '@digital-signature-field/demo-styles':
+        specifier: workspace:*
+        version: link:../../packages/demo-styles
       '@digital-signature-field/element':
         specifier: workspace:*
         version: link:../../packages/element

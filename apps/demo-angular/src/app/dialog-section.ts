@@ -12,7 +12,7 @@ import { ValueView } from './value-view';
   imports: [DsfSignature, ValueView],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <section data-testid="dialog">
+    <section class="dsf-demo-card" data-testid="dialog">
       <h2>Preview + dialog</h2>
       <p>
         The form shows the value as an <code>&lt;img&gt;</code>. The dialog edits a copy: <b>Save</b> copies it into
@@ -24,9 +24,9 @@ import { ValueView } from './value-view';
       <dialog #dialog aria-labelledby="ng-dialog-title">
         <h3 id="ng-dialog-title">Sign here</h3>
         <dsf-signature [(value)]="draft" />
-        <div class="toolbar">
-          <button type="button" (click)="dialog.close()">Cancel</button>
-          <button type="button" (click)="save()">Save</button>
+        <div class="dsf-demo-row dsf-demo-row--end">
+          <button type="button" class="dsf-demo-btn--outlined" (click)="dialog.close()">Cancel</button>
+          <button type="button" class="dsf-demo-btn--filled" (click)="save()">Save</button>
         </div>
       </dialog>
     </section>

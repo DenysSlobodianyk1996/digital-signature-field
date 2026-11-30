@@ -2,7 +2,7 @@
 
 **DSF Demo Design · Ink**: the look of the demo apps (Angular, Angular 17, React, Vue, plain HTML) and the GitHub Pages index that links them. One theme, Ink: a mid-tone grey canvas, soft off-white cards, near-monochrome greys and one violet accent. Material 3 in spirit (app bar, tonal surfaces, pill buttons, chips, one elevation level), written by hand with no UI library and no web fonts.
 
-The design reference is the [Design System artifact](https://claude.ai/artifact/3ajM4wBAPyRiv7viBm8Yfk). This README mirrors it; ADR-0012 records the decision.
+The design reference is the [Design System artifact](https://claude.ai/artifact/3ajM4wBAPyRiv7viBm8Yfk) (private). This README mirrors it and is the in-repo, public reference; ADR-0012 records the decision.
 
 Private Nx project `demo-styles`, never published. SCSS source in [`src/`](src) (tokens, field theme, base, one partial per component), built with `sass` into one `dist/demo-styles.css`:
 

@@ -6,15 +6,27 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
   </head>
-  <body>
-    <a class="all-demos" href="https://github.com/DenysSlobodianyk1996/digital-signature-field#demos"><span aria-hidden="true">←</span> All demos</a>
-    <script>
-      // On GitHub Pages each demo lives at <site>/<demo>/, so the demos index is one level up from the
-      // demo's base. Served at the root (local dev) there is no index: the link keeps the README's demo list.
-      (function (link, base) {
-        if (base !== '/') link.href = new URL('../', new URL(base, location.href)).pathname;
-      })(document.currentScript.previousElementSibling, new URL(document.baseURI).pathname);
-    </script>
+  <body class="dsf-demo-page">
+    <!-- The page shell is static: the app bar and footer live here, the app renders main.dsf-demo-main. -->
+    <header class="dsf-demo-appbar">
+      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field#demos"><span aria-hidden="true">←</span> All demos</a>
+      <script>
+        // On GitHub Pages each demo lives at <site>/<demo>/, so the demos index is one level up from the
+        // demo's base. Served at the root (local dev) there is no index: the link keeps the README's demo list.
+        (function (link, base) {
+          if (base !== '/') link.href = new URL('../', new URL(base, location.href)).pathname;
+        })(document.currentScript.previousElementSibling, new URL(document.baseURI).pathname);
+      </script>
+      <h1>digital-signature-field · Angular 17</h1>
+      <span class="dsf-demo-chip dsf-demo-chip--primary">Angular 17</span>
+      <span class="dsf-demo-spacer"></span>
+      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">GitHub</a>
+    </header>
     <app-root></app-root>
+    <footer class="dsf-demo-footer">
+      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">GitHub</a>
+      <a href="https://www.npmjs.com/package/@digital-signature-field/element">npm · element</a>
+      <a href="https://www.npmjs.com/package/@digital-signature-field/angular">npm · angular</a>
+    </footer>
   </body>
 </html>

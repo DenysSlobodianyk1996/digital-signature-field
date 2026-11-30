@@ -1,73 +1,13 @@
-body {
-  font-family: system-ui, sans-serif;
-  margin: 0 auto;
-  padding: 16px;
-  max-width: 720px;
-}
+/* Only what is specific to this demo. The page shell, cards, buttons and the field theme come from
+   demo-styles.css (packages/demo-styles), the first entry of `styles` in angular.json. */
 
-dsf-signature {
-  width: 100%;
-  max-width: 480px;
-}
-
-output {
-  display: block;
-  word-break: break-all;
-  font-family: ui-monospace, monospace;
-  font-size: 12px;
-}
-
-section {
+/* The reactive-forms block inside the Default card: heading, form, status and value, stacked. */
+[data-testid='reactive-forms'] {
   display: grid;
-  gap: 12px;
-  padding-block: 16px;
-  border-top: 1px solid #e5e7eb;
+  gap: var(--space-3);
 }
 
-section > h2,
-section > p {
-  margin: 0;
-}
-
-section > button {
-  justify-self: start;
-}
-
-.side-by-side {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 16px;
-}
-
-.value {
-  display: grid;
-  gap: 8px;
-}
-
-.value > img {
-  justify-self: start;
-  max-width: 200px;
-  border: 1px solid #ccc;
-}
-
-.toolbar {
-  display: flex;
-  gap: 8px;
-  justify-content: flex-end;
-}
-
-dialog {
-  width: min(560px, calc(100vw - 32px));
-  box-sizing: border-box;
-  display: grid;
-  gap: 12px;
-}
-
-dialog:not([open]) {
-  display: none;
-}
-
-dialog > h3 {
+[data-testid='reactive-forms'] > p {
   margin: 0;
 }
 
@@ -88,11 +28,4 @@ dialog > h3 {
 
 .fancy-signature digital-signature-field::part(action) {
   border-radius: 999px;
-}
-
-/* "← All demos": back to the GitHub Pages index (or the README's demo list when served at the root). */
-.all-demos {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: #1d4ed8;
 }

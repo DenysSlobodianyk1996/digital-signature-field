@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 // The assembled Pages site, served the way GitHub Pages serves it (see pages-server.mjs).
 const demos = [
@@ -29,11 +29,40 @@ async function expectDemo(page: Page, heading: string): Promise<void> {
   await expect(page.locator('digital-signature-field [part~="area"]').first()).toBeVisible();
 }
 
+/** A computed style of the element the locator points at. */
+const css = (locator: Locator, property: string) =>
+  locator.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
+
+/** The shared demo design (packages/demo-styles) loaded from the site root under the sub-path. */
+async function expectDesign(page: Page): Promise<void> {
+  expect(await css(page.locator('body'), 'background-color')).toBe('rgb(142, 142, 149)'); // canvas
+  const appBar = page.getByRole('banner');
+  expect(await css(appBar, 'position')).toBe('sticky');
+  expect(await css(appBar, 'background-color')).toBe('rgb(38, 38, 44)'); // bar
+  await expect(appBar.getByRole('link', { name: 'GitHub' })).toBeVisible();
+  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' })).toBeVisible();
+}
+
 test('the site root links every demo', async ({ page }) => {
   await page.goto('./');
   for (const demo of demos) {
     await expect(page.getByRole('link', { name: demo.link, exact: true })).toHaveAttribute('href', `${demo.path}/`);
   }
+});
+
+test('the site root wears the shared demo design', async ({ page }) => {
+  const failed = failedRequests(page);
+  await page.goto('./');
+  await expect(page.getByRole('banner').getByRole('heading', { level: 1 })).toHaveText(
+    'digital-signature-field · demos',
+  );
+  await expectDesign(page);
+  const cards = page.getByRole('navigation').getByRole('link');
+  await expect(cards).toHaveText([/^Angular/, /^Angular 17/, /^React 19/, /^Vue 3/, /^HTML/]);
+  for (const card of await cards.all()) {
+    expect(await css(card, 'background-color')).toBe('rgb(232, 232, 235)'); // surface
+  }
+  expect(failed).toEqual([]);
 });
 
 for (const demo of demos) {
@@ -80,9 +109,12 @@ for (const demo of demos) {
 }
 
 test('an unknown path outside the demos shows a not-found page linking home', async ({ page }) => {
+  const failed = failedRequests(page);
   const response = await page.goto('./no-such-demo/');
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await expectDesign(page);
+  expect(failed).toEqual([]);
   await page.getByRole('link', { name: 'All demos' }).click();
   await expect(page).toHaveURL(/\/digital-signature-field\/$/);
 });

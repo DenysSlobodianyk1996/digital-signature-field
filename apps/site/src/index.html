@@ -4,40 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>digital-signature-field · demos</title>
-    <style>
-      body {
-        font-family: system-ui, sans-serif;
-        margin: 0;
-        padding: 16px;
-        color: #1b1b1f;
-        background: #fff;
-      }
-      main {
-        max-width: 640px;
-        margin: 0 auto;
-      }
-      a {
-        color: #1d4ed8;
-      }
-      li {
-        margin: 8px 0;
-      }
-    </style>
+    <!-- The shared demo design (packages/demo-styles), copied to the site root by scripts/build-pages.mjs. -->
+    <link rel="stylesheet" href="%SITE_BASE%demo-styles.css" />
   </head>
-  <body>
-    <main>
+  <body class="dsf-demo-page">
+    <header class="dsf-demo-appbar">
       <h1>digital-signature-field · demos</h1>
-      <p>
+      <span class="dsf-demo-spacer"></span>
+      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">GitHub</a>
+    </header>
+    <main class="dsf-demo-main">
+      <p class="dsf-demo-intro">
         A hand-drawn signature as a form field. Each demo uses the same custom element through a different framework.
       </p>
-      <ul>
-        <li><a href="angular/">Angular</a>: signal forms and reactive forms</li>
-        <li><a href="angular-17/">Angular 17</a>: ControlValueAccessor mode</li>
-        <li><a href="react/">React 19</a></li>
-        <li><a href="vue/">Vue 3</a></li>
-        <li><a href="html/">HTML</a>: plain HTML and a JavaScript module, no framework, no bundler</li>
-      </ul>
-      <p><a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">Source on GitHub</a></p>
+      <nav class="dsf-demo-index" aria-label="Demos">
+        <a href="angular/"><strong>Angular</strong><span aria-hidden="true">Signal and reactive forms</span></a>
+        <a href="angular-17/"><strong>Angular 17</strong><span aria-hidden="true">ControlValueAccessor mode</span></a>
+        <a href="react/"><strong>React 19</strong><span aria-hidden="true">Vite</span></a>
+        <a href="vue/"><strong>Vue 3</strong><span aria-hidden="true">Vite</span></a>
+        <a href="html/"><strong>HTML</strong><span aria-hidden="true">No framework, no bundler</span></a>
+      </nav>
     </main>
+    <footer class="dsf-demo-footer">
+      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">GitHub</a>
+      <a href="https://www.npmjs.com/package/@digital-signature-field/element">npm · element</a>
+      <a href="https://www.npmjs.com/package/@digital-signature-field/angular">npm · angular</a>
+    </footer>
   </body>
 </html>

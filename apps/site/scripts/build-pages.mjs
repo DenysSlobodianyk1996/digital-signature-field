@@ -50,6 +50,8 @@ for (const demo of demos) {
 
 const fill = (html) =>
   html.replaceAll('%SITE_BASE%', siteBase).replaceAll('%DEMO_PATHS%', JSON.stringify(demos.map((d) => d.path)));
+// The shared demo design (packages/demo-styles, built first through Nx), linked base-relatively by both pages.
+await cp(`${workspace}packages/demo-styles/dist/demo-styles.css`, `${out}demo-styles.css`);
 await writeFile(`${out}index.html`, fill(await readFile(new URL('index.html', src), 'utf8')));
 await writeFile(`${out}404.html`, fill(await readFile(new URL('404.html', src), 'utf8')));
 // Serve files as-is (no Jekyll processing of the build output).

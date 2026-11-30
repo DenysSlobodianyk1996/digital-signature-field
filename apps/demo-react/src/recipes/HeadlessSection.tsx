@@ -13,21 +13,26 @@ export function HeadlessSection() {
   useElementEvent<{ value: string | null }>(ref, 'change', (detail) => setValue(detail.value));
 
   return (
-    <section data-testid="headless">
+    <section className="dsf-demo-card" data-testid="headless">
       <h2>Headless with the app's own toolbar</h2>
       <p>
         <code>actions="none"</code> hides the built-in bar. The buttons below call <code>undo()</code>,{' '}
         <code>redo()</code> and <code>clear()</code>, and <code>dsf-history-change</code> enables them.
       </p>
       <digital-signature-field ref={ref} actions="none" />
-      <div className="toolbar" role="toolbar" aria-label="Signature">
+      <div className="dsf-demo-row" role="toolbar" aria-label="Signature">
         <button type="button" onClick={() => ref.current?.undo()} disabled={!history.canUndo}>
           Undo
         </button>
         <button type="button" onClick={() => ref.current?.redo()} disabled={!history.canRedo}>
           Redo
         </button>
-        <button type="button" onClick={() => ref.current?.clear()} disabled={history.empty}>
+        <button
+          type="button"
+          className="dsf-demo-btn--outlined"
+          onClick={() => ref.current?.clear()}
+          disabled={history.empty}
+        >
           Start over
         </button>
       </div>

@@ -10,7 +10,7 @@ const value = ref<string | null>(null);
 </script>
 
 <template>
-  <section data-testid="headless">
+  <section class="dsf-demo-card" data-testid="headless">
     <h2>Headless with the app's own toolbar</h2>
     <p>
       <code>actions="none"</code> hides the built-in bar. The buttons below call <code>undo()</code>,
@@ -22,10 +22,12 @@ const value = ref<string | null>(null);
       @dsf-history-change="history = $event.detail"
       @change="value = $event.detail.value"
     />
-    <div class="toolbar" role="toolbar" aria-label="Signature">
+    <div class="dsf-demo-row" role="toolbar" aria-label="Signature">
       <button type="button" :disabled="!history.canUndo" @click="sig?.undo()">Undo</button>
       <button type="button" :disabled="!history.canRedo" @click="sig?.redo()">Redo</button>
-      <button type="button" :disabled="history.empty" @click="sig?.clear()">Start over</button>
+      <button type="button" class="dsf-demo-btn--outlined" :disabled="history.empty" @click="sig?.clear()">
+        Start over
+      </button>
     </div>
     <ValueView :value="value" />
   </section>

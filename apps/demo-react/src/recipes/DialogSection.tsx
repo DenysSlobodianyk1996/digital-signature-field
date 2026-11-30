@@ -23,7 +23,7 @@ export function DialogSection() {
   }
 
   return (
-    <section data-testid="dialog">
+    <section className="dsf-demo-card" data-testid="dialog">
       <h2>Preview + dialog</h2>
       <p>
         The form shows the value as an <code>&lt;img&gt;</code>. The dialog edits a copy: <b>Save</b> copies it into
@@ -37,11 +37,11 @@ export function DialogSection() {
       <dialog ref={dialog} aria-labelledby="react-dialog-title">
         <h3 id="react-dialog-title">Sign here</h3>
         <digital-signature-field ref={field} />
-        <div className="toolbar">
-          <button type="button" onClick={() => dialog.current!.close()}>
+        <div className="dsf-demo-row dsf-demo-row--end">
+          <button type="button" className="dsf-demo-btn--outlined" onClick={() => dialog.current!.close()}>
             Cancel
           </button>
-          <button type="button" onClick={save}>
+          <button type="button" className="dsf-demo-btn--filled" onClick={save}>
             Save
           </button>
         </div>

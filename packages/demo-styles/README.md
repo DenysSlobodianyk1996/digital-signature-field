@@ -21,7 +21,7 @@ Apps load the **built CSS**, never the SCSS. Add `"@digital-signature-field/demo
 | demo-angular, demo-angular-17 | first entry of `styles` in `angular.json` |
 | site | `scripts/build-pages.mjs` copies it to the site root; pages link it with a base-relative URL |
 
-Each app's own `src/styles.css` keeps only what is specific to it (the `.fancy-signature` recipe, `[hidden]`).
+Each app's own `src/styles.css` keeps only what is specific to that app (layout glue such as `[hidden]` or `#root`). The Custom styles recipe's `.fancy-signature` rules are not there: they are an example file of that card, `custom-styles.css` in each demo's examples directory, shown in its code view.
 
 ## The code view: `<dsf-demo-code>`
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Generates a TypeScript module of example sources for a demo's Preview | Code view (<dsf-demo-code>):
-// `export const exampleSources = { '<file name>': '<file text>', … }`, one entry per file in the
-// examples directory (not recursive; *.spec.ts left out), in file-name order.
+// `export const exampleSources = { '<file name>': '<file text>', … }`, one entry per example file in the
+// examples directory (not recursive; only EXTENSIONS, *.spec.ts left out, so editor temp and backup files
+// never get in), in file-name order.
 //
 // The Angular builders cannot import a .ts file both as code and as text, so the Angular demos generate
 // this module before build / serve / test / typecheck (Nx `example-sources` target). The output is git-ignored.
@@ -19,9 +20,14 @@ if (!dir || !out) {
   process.exit(1);
 }
 
+/** The file types an example is made of: component code, its stylesheet, its template. */
+const EXTENSIONS = ['.ts', '.css', '.scss', '.html'];
+
+const isExample = (name) => EXTENSIONS.some((ext) => name.endsWith(ext)) && !name.endsWith('.spec.ts');
+
 function render() {
   const names = readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && !entry.name.endsWith('.spec.ts'))
+    .filter((entry) => entry.isFile() && isExample(entry.name))
     .map((entry) => entry.name)
     .sort();
   const entries = names.map((name) => `  ${JSON.stringify(name)}: ${JSON.stringify(readFileSync(join(dir, name), 'utf8'))},`);
@@ -54,6 +60,13 @@ if (flags.includes('--watch')) {
   let timer;
   watch(dir, () => {
     clearTimeout(timer);
-    timer = setTimeout(generate, 50);
+    timer = setTimeout(() => {
+      try {
+        generate();
+      } catch (error) {
+        // e.g. a file removed between readdir and readFile (an editor's save): the next event regenerates.
+        console.error(`example-sources: ${error.message}`);
+      }
+    }, 50);
   });
 }

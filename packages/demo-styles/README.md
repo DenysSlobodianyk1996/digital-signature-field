@@ -21,7 +21,40 @@ Apps load the **built CSS**, never the SCSS. Add `"@digital-signature-field/demo
 | demo-angular, demo-angular-17 | first entry of `styles` in `angular.json` |
 | site | `scripts/build-pages.mjs` copies it to the site root; pages link it with a base-relative URL |
 
-Each app's own `src/styles.css` keeps only what is specific to it (the `.fancy-signature` recipe, `[hidden]`).
+Each app's own `src/styles.css` keeps only what is specific to that app (layout glue such as `[hidden]` or `#root`). The Custom styles recipe's `.fancy-signature` rules are not there: they are an example file of that card, `custom-styles.css` in each demo's examples directory, shown in its code view.
+
+## The code view: `<dsf-demo-code>`
+
+The one piece of demo chrome that is JavaScript, not CSS: the **Preview | Code** toggle of a recipe card. A framework-free custom element in [`src/demo-code.ts`](src/demo-code.ts), compiled by the same `build` (with `tsc`) to `dist/demo-code.js` and `dist/demo-code.d.ts`, next to `demo-styles.css`. Its look is in [`components/_demo-code.scss`](src/components/_demo-code.scss), through `::part()`, with the Ink tokens.
+
+**Loading it.** The module registers `<dsf-demo-code>` when imported (once; importing it twice is harmless):
+
+| App | How it loads `dist/demo-code.js` |
+| --- | --- |
+| demo-html | `scripts/build.mjs` copies it next to `index.html`; `main.js` does `import './demo-code.js'` |
+| bundled apps (React, Vue, Angular) | `import '@digital-signature-field/demo-styles/demo-code.js'` (types included); Angular also needs `CUSTOM_ELEMENTS_SCHEMA` where the tag is used |
+
+**Wrapping a card.** Put it inside the card and move the card's content into it: the heading and description go in the `header` slot (they stay visible in both modes, with the toggle next to them), everything else is the preview.
+
+```html
+<section class="dsf-demo-card" data-testid="default">
+  <dsf-demo-code>
+    <h2 slot="header">Default</h2>
+    <p slot="header">One description sentence.</p>
+    <!-- the example, then the value panel: the preview -->
+    <div class="dsf-demo-value">…</div>
+  </dsf-demo-code>
+</section>
+```
+
+**Contract.**
+
+- `files` (property): an ordered array of `{ name, code }`. One tab per file, labelled with `name` (the real file name), showing `code` as plain text (never HTML) in a horizontally scrolling `<pre><code>`, no wrapping, no highlighting. Set it whenever the texts are available; it resets to the first tab. A single file still gets its tab.
+- `mode` (property): `'preview'` (default) or `'code'`; the toggle sets it. Code mode **hides** the preview (the default slot), never removes it, so live state (a drawn signature, a form's value) survives the round trip. The light-DOM children are slotted, never moved, so a framework keeps managing them.
+- Toggle: two buttons, **Preview** and **Code**, in a `group` named "View", with `aria-pressed`. File tabs: `tablist` "Files" / `tab` (`aria-selected`, roving `tabindex`) / `tabpanel`, with ←/→ (wrapping), Home and End. **Copy** writes the active file to the clipboard (Clipboard API) and reads "Copied" for 1.5 s; without clipboard access it does nothing (the text stays selectable).
+- Parts: `header`, `heading`, `toggle`, `toggle-button` (+ `pressed`), `preview`, `code`, `code-bar`, `tabs`, `tab` (+ `selected`), `copy`, `panels`, `panel`, `pre`.
+
+Tests drive it through roles, as a user does: `getByRole('group', { name: 'View' }).getByRole('button', { name: 'Code', exact: true })`, `getByRole('tab')`, `getByRole('tabpanel').locator('code')` (Playwright pierces the open shadow root).
 
 ## Tokens
 

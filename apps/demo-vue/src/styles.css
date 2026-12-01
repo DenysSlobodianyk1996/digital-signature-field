@@ -1,21 +1,3 @@
 /* Only what is specific to this demo. The page shell, cards, buttons and the field theme come from
-   demo-styles.css (packages/demo-styles). */
-
-/* Custom styles recipe: custom properties and ::part() from the app's stylesheet. */
-.fancy-signature {
-  --dsf-height: 160px;
-  --dsf-border: 2px solid #1a3fbf;
-  --dsf-radius: 12px;
-  --dsf-area-bg: #f8faff;
-  --dsf-guide-color: #93a5e6;
-  --dsf-button-color: #1a3fbf;
-  --dsf-focus-ring: 3px solid #f59e0b;
-}
-
-.fancy-signature::part(ink) {
-  filter: drop-shadow(0 1px 0 rgb(26 63 191 / 0.25));
-}
-
-.fancy-signature::part(action) {
-  border-radius: 999px;
-}
+   demo-styles.css (packages/demo-styles). The Custom styles recipe's rules are its own example file,
+   src/examples/custom-styles.css. */

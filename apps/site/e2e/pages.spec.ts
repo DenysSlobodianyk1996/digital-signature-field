@@ -125,6 +125,21 @@ for (const demo of demos) {
   });
 }
 
+// The Preview | Code toggle (<dsf-demo-code>) under the sub-path: the HTML demo fetches its example files by
+// relative URL, so a base-path mistake shows up as an empty code view.
+for (const demo of demos.filter((d) => ['html', 'react', 'vue', 'angular', 'angular-17'].includes(d.path))) {
+  test(`/${demo.path}/: a recipe card switches to Code and shows its source`, async ({ page }) => {
+    const failed = failedRequests(page);
+    await page.goto(`./${demo.path}/`);
+    await expectDemo(page, demo.heading);
+    const card = page.locator('.dsf-demo-card').first();
+    await card.getByRole('group', { name: 'View' }).getByRole('button', { name: 'Code', exact: true }).click();
+    await expect(card.getByRole('tab').first()).toBeVisible();
+    await expect(card.getByRole('tabpanel').locator('code')).toHaveText(/\S/);
+    expect(failed).toEqual([]);
+  });
+}
+
 test('an unknown path outside the demos shows a not-found page linking home', async ({ page }) => {
   const failed = failedRequests(page);
   const response = await page.goto('./no-such-demo/');

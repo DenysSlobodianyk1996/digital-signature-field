@@ -8,10 +8,29 @@
     "build": {
       "executor": "nx:run-commands",
       "outputs": ["{projectRoot}/dist"],
-      "inputs": ["{projectRoot}/src/**/*", { "externalDependencies": ["sass"] }],
+      "inputs": [
+        "{projectRoot}/src/**/*",
+        "{projectRoot}/tsconfig.lib.json",
+        { "externalDependencies": ["sass", "typescript"] }
+      ],
       "options": {
         "cwd": "{projectRoot}",
-        "command": "sass --no-source-map src/index.scss dist/demo-styles.css"
+        "commands": ["sass --no-source-map src/index.scss dist/demo-styles.css", "tsc -p tsconfig.lib.json"],
+        "parallel": false
+      }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "tsc -p tsconfig.lib.json --noEmit"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "eslint ."
       }
     }
   }

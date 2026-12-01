@@ -116,6 +116,12 @@ function ExampleCard({
   );
 }
 
+/** The Default card's files, built once: a new array on every render would reset the code view's tab. */
+const defaultFiles = [
+  { name: 'App.tsx', code: appCode },
+  { name: 'SignatureInput.tsx', code: signatureInputCode },
+];
+
 /** Variant 1: the README recipe (`App` + `SignatureInput`), unchanged, with its raw value. */
 function DefaultCard() {
   const ref = useRef<HTMLElement>(null);
@@ -134,10 +140,7 @@ function DefaultCard() {
           is the README's React recipe.
         </>
       }
-      files={[
-        { name: 'App.tsx', code: appCode },
-        { name: 'SignatureInput.tsx', code: signatureInputCode },
-      ]}
+      files={defaultFiles}
       ref={ref}
     >
       <App />

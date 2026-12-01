@@ -65,3 +65,16 @@ test('draw, switch to Code and back: the drawn value is still there', async ({ p
   await expect(value).toHaveText(drawn!);
   await expect(card.getByRole('button', { name: 'Undo' })).toBeEnabled();
 });
+
+test('default: the chosen file tab survives a value change', async ({ page }) => {
+  const card = page.getByTestId('default');
+  const tab = card.getByRole('tab', { name: 'SignatureInput.tsx' });
+  await toggle(card, 'Code').click();
+  await tab.click();
+  await toggle(card, 'Preview').click();
+  await drawIn(page, card);
+  await expect(card.getByTestId('value')).toHaveText(SVG_DATA_URL);
+
+  await toggle(card, 'Code').click();
+  await expect(tab).toHaveAttribute('aria-selected', 'true');
+});

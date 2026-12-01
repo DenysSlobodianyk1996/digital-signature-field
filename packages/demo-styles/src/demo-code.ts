@@ -79,8 +79,12 @@ export class DsfDemoCode extends HTMLElement {
   }
 
   set files(files: readonly DemoCodeFile[]) {
-    this.#files = [...(files ?? [])];
-    this.#active = 0;
+    const next = [...(files ?? [])];
+    // A framework re-render may hand over a new array of the same files: keep the reader's tab then.
+    const sameNames =
+      next.length === this.#files.length && next.every((file, i) => file.name === this.#files[i].name);
+    this.#files = next;
+    if (!sameNames) this.#active = 0;
     this.#renderFiles();
   }
 

@@ -123,6 +123,26 @@ test('file tabs follow the ARIA tab pattern with the arrow keys', async ({ page 
   await expect(tabs.nth(2)).toHaveAttribute('tabindex', '0');
 });
 
+test('setting files again keeps the active tab when the file names are the same, and resets it when not', async ({
+  page,
+}) => {
+  const card = page.getByTestId('custom-styles');
+  const view = card.locator('dsf-demo-code');
+  await toggle(card, 'Code').click();
+  await card.getByRole('tab', { name: 'custom-styles.css' }).click();
+
+  // A framework re-render hands the element a new array of the same files.
+  await view.evaluate((el: HTMLElement & { files: { name: string; code: string }[] }) => {
+    el.files = el.files.map((file) => ({ ...file }));
+  });
+  await expect(card.getByRole('tab', { name: 'custom-styles.css' })).toHaveAttribute('aria-selected', 'true');
+
+  await view.evaluate((el: HTMLElement & { files: { name: string; code: string }[] }) => {
+    el.files = [{ name: 'other.js', code: '' }, ...el.files];
+  });
+  await expect(card.getByRole('tab', { name: 'other.js' })).toHaveAttribute('aria-selected', 'true');
+});
+
 test('Copy puts the active file on the clipboard and confirms it', async ({ page, context, browserName }) => {
   test.skip(browserName !== 'chromium', 'clipboard permissions are granted in Chromium only');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);

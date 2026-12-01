@@ -48,4 +48,19 @@ async function loadExample(view) {
   }
 }
 
-await Promise.all([...document.querySelectorAll('dsf-demo-code[data-example]')].map(loadExample));
+/** Shows in the card itself that its example could not be loaded, instead of leaving the card blank. */
+function showLoadError(view, error) {
+  const message = document.createElement('p');
+  message.className = 'dsf-demo-load-error';
+  message.setAttribute('role', 'alert');
+  message.textContent = `Could not load this example (${view.dataset.example}): ${error.message}`;
+  view.querySelector('.dsf-demo-value').before(message);
+  console.error(error);
+}
+
+// Each card loads on its own: one failing example leaves the other cards working.
+await Promise.all(
+  [...document.querySelectorAll('dsf-demo-code[data-example]')].map((view) =>
+    loadExample(view).catch((error) => showLoadError(view, error)),
+  ),
+);

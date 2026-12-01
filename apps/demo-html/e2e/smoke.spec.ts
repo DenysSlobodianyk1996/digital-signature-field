@@ -189,3 +189,17 @@ test('"All demos" links the README demo list when the page is served at the root
     'https://github.com/DenysSlobodianyk1996/digital-signature-field#demos',
   );
 });
+
+test('an example that fails to load shows an error in its own card; the other cards still work', async ({ page }) => {
+  await page.route('**/examples/headless.js', (route) => route.fulfill({ status: 404, body: 'not found' }));
+  await page.reload();
+
+  const broken = page.getByTestId('headless');
+  await expect(broken.getByRole('alert')).toContainText('examples/headless.js');
+  await expect(broken.getByRole('alert')).toBeVisible();
+
+  const section = page.getByTestId('pen-options');
+  await expect(section.getByRole('alert')).toHaveCount(0);
+  await drawIn(page, section);
+  await expect(rawValue(section)).toHaveText(SVG_DATA_URL);
+});

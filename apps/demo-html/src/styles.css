@@ -7,3 +7,12 @@
 [hidden] {
   display: none !important;
 }
+
+/* A card whose example failed to load (main.js) says so. */
+.dsf-demo-load-error {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-s);
+  background: var(--error-container);
+  color: var(--error);
+}

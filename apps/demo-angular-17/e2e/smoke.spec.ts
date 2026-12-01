@@ -35,6 +35,32 @@ test('template-driven forms (dsfCva ngModel): drawing sets the bound model to an
   await expect(section.getByTestId('status')).toHaveText('valid');
 });
 
+test('template-driven forms: the status chip reads invalid from the first render, with no flash of valid', async ({
+  page,
+}) => {
+  // Records every text the chip ever has, including ones replaced before an observer callback runs.
+  await page.addInitScript(() => {
+    const seen: string[] = [];
+    (window as unknown as { chipTexts: string[] }).chipTexts = seen;
+    const inChip = (node: Node) =>
+      !!node.parentElement?.closest('[data-testid="template-driven-forms"] [data-testid="status"]');
+    const record = (text: string | null | undefined) => {
+      const t = text?.trim();
+      if (t && seen.at(-1) !== t) seen.push(t);
+    };
+    new MutationObserver((mutations) => {
+      for (const m of mutations) {
+        if (m.type === 'characterData' && inChip(m.target)) record(m.oldValue);
+      }
+      const chip = document.querySelector('[data-testid="template-driven-forms"] [data-testid="status"]');
+      record(chip?.textContent);
+    }).observe(document, { subtree: true, childList: true, characterData: true, characterDataOldValue: true });
+  });
+  await page.goto('/');
+  await expect(page.getByTestId('template-driven-forms').getByTestId('status')).toHaveText('invalid');
+  expect(await page.evaluate(() => (window as unknown as { chipTexts: string[] }).chipTexts)).toEqual(['invalid']);
+});
+
 test('the shared demo design (demo-styles.css) styles the shell and themes the fields', async ({ page }) => {
   const failed: string[] = [];
   page.on('response', (response) => {

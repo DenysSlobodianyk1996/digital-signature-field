@@ -1,4 +1,5 @@
 import { CUSTOM_ELEMENTS_SCHEMA, Component, signal } from '@angular/core';
+import type { NgForm, NgModel } from '@angular/forms';
 import type { DsfSignatureValue } from '@digital-signature-field/angular';
 import type { DemoCodeFile } from '@digital-signature-field/demo-styles/demo-code.js';
 import { exampleSources } from './example-sources.generated';
@@ -72,10 +73,11 @@ function sources(...names: string[]): DemoCodeFile[] {
                 Status:
                 <span
                   class="dsf-demo-chip"
-                  [class.dsf-demo-chip--valid]="templateDriven.control.valid"
-                  [class.dsf-demo-chip--invalid]="templateDriven.control.invalid"
+                  [class.dsf-demo-chip--valid]="status(templateDriven.control) === 'valid'"
+                  [class.dsf-demo-chip--invalid]="status(templateDriven.control) === 'invalid'"
+                  [style.visibility]="status(templateDriven.control) ? null : 'hidden'"
                   data-testid="status"
-                  >{{ templateDriven.control.valid ? 'valid' : 'invalid' }}</span
+                  >{{ status(templateDriven.control) }}</span
                 >
               </p>
               <app-value-view [value]="templateDriven.signature" />
@@ -155,6 +157,17 @@ export class AppComponent {
     penOptions: sources('pen-options.ts'),
     sideRail: sources('side-rail.ts'),
   };
+
+  /**
+   * The status of an `ngModel` control, or `null` until it is settled. NgForm adds the control, and with it
+   * validators such as `required`, a microtask after the first render; before that the control reads valid
+   * whatever its value, so the chip stays hidden instead of flashing 'valid'.
+   */
+  protected status(model: NgModel): 'valid' | 'invalid' | null {
+    const form = model.formDirective as NgForm | null;
+    if (form && !form.form.contains(model.name)) return null;
+    return model.valid ? 'valid' : 'invalid';
+  }
 
   protected readonly headlessValue = signal<DsfSignatureValue>(null);
   protected readonly styledValue = signal<DsfSignatureValue>(null);

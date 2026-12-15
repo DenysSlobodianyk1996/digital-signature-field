@@ -305,6 +305,36 @@ describe('<digital-signature-field>', () => {
         expect(stroke.right).toBeCloseTo(150, 0);
         expect(stroke.top).toBeCloseTo(60, 0);
       });
+
+      it.each([
+        ['taller', (el: HTMLElement) => el.style.setProperty('--dsf-height', '400px'), [[50, 20], [350, 20]] as Point[]],
+        ['wider', (el: HTMLElement) => (el.style.width = '800px'), [[20, 50], [20, 150]] as Point[]],
+      ])('keeps ink drawn beside the old drawing after the area gets %s', (_, resize, band) => {
+        const el = mount({ smoothing: '0' });
+        el.style.setProperty('--dsf-border', 'none');
+        el.style.setProperty('--dsf-height', '200px');
+        draw(el, corners);
+        resize(el);
+        const first = placed(el, inkStrokes(el)[0]!);
+        // Outside the scaled, centred 400x200 ink, in the area's new empty band.
+        draw(el, band);
+        // The ink grew around the drawing: it stays where it was.
+        const moved = placed(el, inkStrokes(el)[0]!);
+        expect(moved.left).toBeCloseTo(first.left, 0);
+        expect(moved.top).toBeCloseTo(first.top, 0);
+        expect(moved.width).toBeCloseTo(first.width, 0);
+        const data = el.toJSON()!;
+        for (const p of data.strokes.flatMap((s) => s.points)) {
+          expect(p.x).toBeGreaterThanOrEqual(0);
+          expect(p.y).toBeGreaterThanOrEqual(0);
+          expect(p.x).toBeLessThanOrEqual(data.width);
+          expect(p.y).toBeLessThanOrEqual(data.height);
+        }
+        // The new stroke stays under the pointer.
+        const stroke = placed(el, inkStrokes(el)[1]!);
+        expect(stroke.left).toBeCloseTo(band[0]![0], 0);
+        expect(stroke.top).toBeCloseTo(band[0]![1], 0);
+      });
     });
 
     it('strokes are not stored as DOM ids', () => {

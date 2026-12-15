@@ -28,3 +28,8 @@ export function strokeLength(stroke: Stroke): number {
   }
   return length;
 }
+
+/** The stroke moved by `dx`, `dy`. */
+export function shiftStroke(stroke: Stroke, dx: number, dy: number): Stroke {
+  return { ...stroke, points: stroke.points.map((p) => ({ ...p, x: p.x + dx, y: p.y + dy })) };
+}

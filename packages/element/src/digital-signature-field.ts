@@ -15,7 +15,7 @@ import {
 import { FormField } from './form';
 import { History } from './history';
 import { STYLING_CSS, toStyleSheets, type Styles } from './styles';
-import { strokeLength, type Point, type Size, type Stroke } from './ink';
+import { shiftStroke, strokeLength, type Point, type Size, type Stroke } from './ink';
 import { toSvgMarkup, type RenderOptions } from './render';
 import {
   baseImageMarkup,
@@ -836,9 +836,34 @@ export class DigitalSignatureFieldElement extends HTMLElement {
     }
     if (!started) this.#dispatchStroke('dsf-stroke-start', this.#strokes.length + 1);
     const { base, strokes } = this.#history.present;
-    this.#history.push({ size, base, strokes: [...strokes, stroke] });
+    this.#history.push(this.#grownToFit({ size, base, strokes }, stroke));
     this.#commit();
     this.#dispatchStroke('dsf-stroke-end', this.#strokes.length);
+  }
+
+  /**
+   * The ink with `stroke` added. After a resize the ink is scaled to fit the area and centred, so a
+   * stroke can start in the empty band beside it, outside the ink's size. The size then grows evenly on
+   * that axis, as far as the stroke needs but no further than the area shows, and all ink shifts with it:
+   * the drawing stays where it is on screen, and the value keeps the new stroke instead of cropping it.
+   * A base-layer image is fitted to the size, so ink with one keeps its size.
+   */
+  #grownToFit(ink: InkState & { size: Size }, stroke: Stroke): InkState {
+    const { size, base, strokes } = ink;
+    if (base?.image) return { size, base, strokes: [...strokes, stroke] };
+    const rect = this.#surface();
+    const scale = Math.min(rect.width / size.width, rect.height / size.height) || 1;
+    const room = (visible: number, own: number) => Math.max(0, (visible / scale - own) / 2);
+    const over = (values: number[], own: number) => Math.max(0, -Math.min(...values), Math.max(...values) - own);
+    const dx = Math.min(room(rect.width, size.width), over(stroke.points.map((p) => p.x), size.width));
+    const dy = Math.min(room(rect.height, size.height), over(stroke.points.map((p) => p.y), size.height));
+    if (dx === 0 && dy === 0) return { size, base, strokes: [...strokes, stroke] };
+    const shift = (s: Stroke) => shiftStroke(s, dx, dy);
+    return {
+      size: { width: size.width + 2 * dx, height: size.height + 2 * dy },
+      base: base && { ...base, strokes: base.strokes.map(shift) },
+      strokes: [...strokes, stroke].map(shift),
+    };
   }
 
   /** `dsf-stroke-start` (the stroke became long enough to keep) / `dsf-stroke-end` (it was kept), with the stroke count including it. */

@@ -190,7 +190,7 @@ const DEFAULT_PEN_WIDTH = 2;
 const DEFAULT_SMOOTHING = 0.5;
 const DEFAULT_HISTORY_LIMIT = 50;
 const DEFAULT_VALUE_FORMAT: ValueFormat = 'svg';
-const DEFAULT_BACKGROUND = '#fff';
+const DEFAULT_BACKGROUND = 'transparent';
 
 export class DigitalSignatureFieldElement extends HTMLElement {
   static readonly formAssociated = true;

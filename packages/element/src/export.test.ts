@@ -145,10 +145,17 @@ describe('export methods', () => {
 });
 
 describe('background', () => {
-  it('defaults to #fff, painted into SVG and PNG exports', async () => {
+  it('defaults to transparent: SVG and PNG exports paint nothing under the ink', async () => {
     const el = mount();
     el.value = SIGNATURE;
-    expect(el.background).toBe('#fff');
+    expect(el.background).toBe('transparent');
+    expect(decodeSvg(el.toSVG()).querySelector('rect')).toBeNull();
+    expect((await png(await el.toPNG())).at(1, 1)).toEqual([0, 0, 0, 0]);
+  });
+
+  it('#fff paints a white background', async () => {
+    const el = mount({ background: '#fff' });
+    el.value = SIGNATURE;
     expect(decodeSvg(el.toSVG()).querySelector('rect')?.getAttribute('fill')).toBe('#fff');
     expect((await png(await el.toPNG())).at(1, 1)).toEqual([255, 255, 255, 255]);
   });
@@ -193,7 +200,7 @@ describe('exports ignore page CSS', () => {
     expect(el.toSVG()).toBe(svg);
     expect(await el.toPNG()).toBe(image);
     const pixels = await png(image);
-    expect(pixels.at(1, 1)).toEqual([255, 255, 255, 255]);
+    expect(pixels.at(1, 1)).toEqual([0, 0, 0, 0]); // the page's dark background is not painted in
     expect(pixels.at(50, 25)).toEqual([0, 0, 255, 255]); // on the blue stroke (10,10)-(90,40)
   });
 });
@@ -328,8 +335,11 @@ describe('loaded values are parsed, never injected', () => {
 });
 
 describe('legacy regressions', () => {
-  it('exported image has a transparent background', async () => {
-    const el = mount();
+  // The legacy field's white came from CSS only, so its export was transparent whatever the page showed.
+  // The export background is now the `background` setting (transparent by default), never the area's CSS.
+  it('the export background came from CSS only', async () => {
+    const el = mount({ background: '#fff' });
+    el.style.setProperty('--dsf-area-bg', 'rgb(255, 0, 0)');
     draw(el, [[10, 10], [60, 10]]);
     expect(decodeSvg(el.value).querySelector('rect')?.getAttribute('fill')).toBe('#fff');
     const pixels = await png(await el.toPNG());

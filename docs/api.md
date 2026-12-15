@@ -14,7 +14,7 @@
 | `readonly` | `readOnly` | `boolean` | `false` | Shows the ink and blocks drawing and actions. Still submitted. |
 | — | `value` | `string \| SignatureData \| null` | `null` | Setting it loads a base layer and **does not** emit `change`. Accepts an SVG or PNG data URL, `SignatureData`, or its JSON text (what a `json` field submits to its form). Setting the value the field already has does nothing, so the history is kept. |
 | `value-format` | `valueFormat` | `'svg' \| 'png' \| 'json'` | `'svg'` | Format of `value` and of the `change` detail. |
-| `background` | `background` | CSS colour \| `'transparent'` | `'#fff'` | Painted into exported `svg` and `png` values. |
+| `background` | `background` | CSS colour \| `'transparent'` | `'transparent'` | Painted into exported `svg` and `png` values. `'transparent'` paints nothing under the ink. |
 | `pen-color` | `penColor` | CSS colour | `'#000'` | Applies to new strokes. |
 | `pen-width` | `penWidth` | `number` (px) | `2` | Base stroke width. |
 | `pressure` | `pressure` | `boolean` | `false` | Varies the width with pen pressure, when the device reports it. |

@@ -82,7 +82,7 @@ A lossless description of the ink as strokes of points, together with the drawin
 _Avoid_: Points JSON, raw data
 
 **Background**:
-The colour painted behind the ink in an exported value (`#fff` by default, or `transparent`).
+The colour painted behind the ink in an exported value (`transparent` by default, or any CSS colour such as `#fff`).
 
 ## Integration
 

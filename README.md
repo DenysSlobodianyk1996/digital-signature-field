@@ -9,7 +9,7 @@ A hand-drawn signature as a real form field: a framework-free web component (`<d
 
 - **Works as a form field everywhere.** It joins native `<form>`s (`name`, `required`, reset). Angular forms work in every flavour (signal, reactive and template-driven). React and Vue use the element directly.
 - **Draws with native Pointer Events, no dependencies.** Mouse, touch and pen, with smoothing and optional pressure.
-- **Configurable value**: SVG data URL (default), PNG data URL, or lossless JSON. `null` when empty, with a configurable background (`#fff` by default).
+- **Configurable value**: SVG data URL (default), PNG data URL, or lossless JSON. `null` when empty, with a configurable background (transparent by default).
 - **Undo / redo / clear**, kept outside the drawing area. Use the built-in buttons, your own buttons in slots, or a fully external toolbar.
 - **Shadow DOM, still styleable**: CSS custom properties, `::part()`, and injected style sheets.
 - **Accessible**: keyboard shortcuts, ARIA labels and live status, RTL.
@@ -266,7 +266,7 @@ sig.styles = `.area { background-image: url(paper.png); }`; // escape hatch, not
 | Which buttons | `actions="undo redo clear"` · `"none"` for headless |
 | Where | `actions-position="bottom|top|start|end"` |
 | Value type | `value-format="svg|png|json"` |
-| Export background | `background="#fff"` · `"transparent"` |
+| Export background | `background="transparent"` (default) · `"#fff"` · any CSS colour |
 | Pen | `pen-color`, `pen-width`, `pressure`, `smoothing` |
 | Validity | `required`, `min-strokes`, `min-stroke-length` |
 | Translations | `labels` property |

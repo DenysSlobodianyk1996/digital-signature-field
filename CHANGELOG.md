@@ -1,3 +1,24 @@
+# 2.0.0 (2026-12-15)
+
+### 🚀 Features
+
+- ⚠️  **element:** make the export background transparent by default ([#38](https://github.com/DenysSlobodianyk1996/digital-signature-field/pull/38))
+
+### 🩹 Fixes
+
+- **element:** keep ink drawn beside the drawing after a resize ([#37](https://github.com/DenysSlobodianyk1996/digital-signature-field/pull/37))
+
+### ⚠️  Breaking Changes
+
+- **element:** make the export background transparent by default  ([#38](https://github.com/DenysSlobodianyk1996/digital-signature-field/pull/38))
+  the default `background` changes from `#fff` to
+  `transparent`. Set `background="#fff"` (or `[background]="'#fff'"` on
+  `<dsf-signature>`) to keep white exports.
+
+### ❤️ Thank You
+
+- Denys Slobodianyk @DenysSlobodianyk1996
+
 ## 1.0.1 (2026-11-27)
 
 ### 🩹 Fixes

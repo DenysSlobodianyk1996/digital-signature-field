@@ -62,7 +62,7 @@ digital-signature-field::part(action-clear) { color: crimson; }
 | Which buttons | `actions="undo redo clear"` · `"none"` for headless |
 | Where | `actions-position="bottom\|top\|start\|end"` |
 | Value type | `value-format="svg\|png\|json"` |
-| Export background | `background="#fff"` · `"transparent"` |
+| Export background | `background="transparent"` (default) · `"#fff"` · any CSS colour |
 | Pen | `pen-color`, `pen-width`, `pressure`, `smoothing` |
 | Validity | `required`, `min-strokes`, `min-stroke-length` |
 | Translations | `labels` property |

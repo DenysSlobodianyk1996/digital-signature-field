@@ -6,7 +6,7 @@ Forms need a value that back ends can store, but different apps want different t
 - `png`: `data:image/png;base64,…`.
 - `json`: signature data.
 
-The value is `null` when the field is empty. The configured `background` (default `#fff`, or `transparent`, or any colour) is painted into `svg` and `png` exports, which fixes the legacy transparent export.
+The value is `null` when the field is empty. The configured `background` is painted into `svg` and `png` exports, so the export background is a setting, never the area's CSS (the legacy export was transparent whatever the page showed). It defaults to `transparent`, so a signature can be placed on any document; `#fff` or any CSS colour paints a background. Version 1 defaulted to `#fff`; 2.0.0 changed the default to `transparent`.
 
 ## Consequences
 

@@ -48,6 +48,7 @@ type Settings = Partial<{
   historyLimit: number;
   actions: string;
   actionsPosition: ActionsPosition;
+  downloadFilename: string;
   labels: Partial<Labels>;
   penColors: readonly string[];
   styles: Styles;
@@ -69,6 +70,7 @@ const SETTING_ATTRIBUTES: Record<keyof Settings, string | null> = {
   historyLimit: 'history-limit',
   actions: 'actions',
   actionsPosition: 'actions-position',
+  downloadFilename: 'download-filename',
   labels: null,
   penColors: null,
   styles: null,
@@ -114,7 +116,7 @@ export class DsfSignature {
   readonly value = model<DsfSignatureValue>(null);
   /** Blocks drawing and all actions. */
   readonly disabled = input(false, { transform: booleanAttribute });
-  /** Shows the ink and blocks drawing and actions. */
+  /** Shows the ink and blocks drawing and actions, except download. */
   readonly readonly = input(false, { transform: booleanAttribute });
   /** Set by forms when the control is invalid; adds the `dsf-invalid` class to the host. */
   readonly invalid = input(false, { transform: booleanAttribute });
@@ -139,6 +141,7 @@ export class DsfSignature {
   readonly historyLimit = input<number>();
   readonly actions = input<string>();
   readonly actionsPosition = input<ActionsPosition>();
+  readonly downloadFilename = input<string>();
   readonly labels = input<Partial<Labels>>();
   readonly penColors = input<readonly string[]>();
   readonly styles = input<Styles>();
@@ -170,6 +173,7 @@ export class DsfSignature {
     historyLimit: this.historyLimit,
     actions: this.actions,
     actionsPosition: this.actionsPosition,
+    downloadFilename: this.downloadFilename,
     labels: this.labels,
     penColors: this.penColors,
     styles: this.styles,
@@ -240,6 +244,14 @@ export class DsfSignature {
   /** The signature as a PNG data URL, `scale` times the drawing-area size (default 1). */
   toPNG(options?: { scale?: number }): Promise<string> {
     return this.upgraded().toPNG(options);
+  }
+
+  /**
+   * Saves the signature as a PNG file, `scale` times the drawing-area size (default 2). `filename` (without
+   * `.png`) overrides the `downloadFilename` input. Does nothing while the field is empty.
+   */
+  download(options?: { filename?: string; scale?: number }): Promise<void> {
+    return this.upgraded().download(options);
   }
 
   /** Lossless signature data, or `null` while the field is empty. */

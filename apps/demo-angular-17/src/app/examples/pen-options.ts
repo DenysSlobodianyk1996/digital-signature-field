@@ -9,7 +9,7 @@ import { DsfSignature, type DsfSignatureValue } from '@digital-signature-field/a
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <dsf-signature
-      actions="color width undo redo clear"
+      actions="color width undo redo clear download"
       actionsPosition="top"
       [penColors]="penColors"
       pressure

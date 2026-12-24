@@ -263,7 +263,8 @@ sig.styles = `.area { background-image: url(paper.png); }`; // escape hatch, not
 
 | Want | Set |
 | --- | --- |
-| Which buttons | `actions="undo redo clear"` · `"none"` for headless |
+| Which buttons | `actions="undo redo clear download"` · `"none"` for headless |
+| Downloaded file | `download-filename="contract-42"` saves `contract-42.png` (default `signature.png`) |
 | Where | `actions-position="bottom|top|start|end"` |
 | Value type | `value-format="svg|png|json"` |
 | Export background | `background="transparent"` (default) · `"#fff"` · any CSS colour |

@@ -126,7 +126,7 @@ function sources(...names: string[]): DemoCodeFile[] {
         <dsf-demo-code [files]="files.penOptions">
           <h2 slot="header">Actions bar above, with pen options</h2>
           <p slot="header">
-            <code>actions="color width undo redo clear"</code>, <code>actionsPosition="top"</code>,
+            <code>actions="color width undo redo clear download"</code>, <code>actionsPosition="top"</code>,
             <code>[penColors]</code> and <code>pressure</code>.
           </p>
           <app-pen-options-example class="dsf-demo-example" [(value)]="penOptionsValue" />

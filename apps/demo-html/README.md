@@ -36,7 +36,7 @@ Every card has a **Preview | Code** toggle (`<dsf-demo-code>`, from [`packages/d
 | **Headless with the page's own toolbar** | [4](../../docs/variants/04-headless-external-toolbar.md) | `actions="none"`; Undo / Redo / Start over buttons call `undo()`, `redo()`, `clear()` and are enabled from `dsf-history-change`. |
 | **Custom styles** | — | Custom properties and `::part()` from the page stylesheet (`.fancy-signature` in [`examples/custom-styles.css`](src/examples/custom-styles.css)), plus a sheet passed through the `styles` property. |
 | **Preview + dialog** | [5](../../docs/variants/05-preview-and-dialog.md) | A native `<dialog>` edits a copy: opening it sets the field's `value` to the saved one, **Save** copies the field's value back, **Cancel** discards it. |
-| **Actions bar above, with pen options** | [2](../../docs/variants/02-top-bar-pen-options.md) | `actions="color width undo redo clear"`, `actions-position="top"`, `pressure`, and `penColors` (a property only). |
+| **Actions bar above, with pen options** | [2](../../docs/variants/02-top-bar-pen-options.md) | `actions="color width undo redo clear download"`, `actions-position="top"`, `pressure`, and `penColors` (a property only). |
 | **Side rail, right to left** | [3](../../docs/variants/03-side-rail.md) | `actions-position="end"` with `dir="rtl"` (the rail moves to the left) and Hebrew `labels`. |
 
 ## Tests

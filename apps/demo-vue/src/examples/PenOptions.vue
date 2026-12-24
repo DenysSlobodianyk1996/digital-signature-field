@@ -6,7 +6,7 @@ const signature = defineModel<string | null>({ default: null });
 
 <template>
   <digital-signature-field
-    actions="color width undo redo clear"
+    actions="color width undo redo clear download"
     actions-position="top"
     :penColors.prop="['#000', '#1a3fbf', '#b91c1c']"
     :pressure="true"

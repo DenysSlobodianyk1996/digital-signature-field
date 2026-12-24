@@ -1,14 +1,14 @@
 /** Built-in actions of the actions bar (ADR-0008). */
 export type HistoryAction = 'undo' | 'redo' | 'clear';
 export type PenAction = 'color' | 'width';
-export type BuiltInAction = HistoryAction | PenAction;
+export type BuiltInAction = HistoryAction | PenAction | 'download';
 
 /** Where the actions bar sits. `start` and `end` are logical sides that follow `dir`. */
 export type ActionsPosition = 'bottom' | 'top' | 'start' | 'end';
 
 export const ACTIONS_POSITIONS: readonly ActionsPosition[] = ['bottom', 'top', 'start', 'end'];
 
-const BUILT_IN_ACTIONS: readonly BuiltInAction[] = ['undo', 'redo', 'clear', 'color', 'width'];
+const BUILT_IN_ACTIONS: readonly BuiltInAction[] = ['undo', 'redo', 'clear', 'color', 'width', 'download'];
 
 /** The `actions` attribute when it is absent. */
 export const DEFAULT_ACTIONS = 'undo clear';
@@ -23,6 +23,7 @@ export interface Labels {
   undo: string;
   redo: string;
   clear: string;
+  download: string;
   /** Accessible name of the pen colour swatch group. */
   color: string;
   /** Accessible name of the pen width group. */
@@ -41,6 +42,7 @@ export const DEFAULT_LABELS: Readonly<Labels> = {
   undo: 'Undo',
   redo: 'Redo',
   clear: 'Clear',
+  download: 'Download',
   color: 'Pen colour',
   width: 'Pen width',
   thin: 'Thin',
@@ -65,13 +67,14 @@ const icon = (body: string): string =>
   `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" ` +
   `stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
 
-const ICONS: Readonly<Record<HistoryAction, string>> = {
+const ICONS: Readonly<Record<HistoryAction | 'download', string>> = {
   undo: icon('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
   redo: icon('<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>'),
   clear: icon(
     '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>' +
       '<path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
   ),
+  download: icon('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/>'),
 };
 
 /** Styles for the actions bar and its buttons, appended to the element's shadow style sheet. */
@@ -165,8 +168,8 @@ function baseButton(action: BuiltInAction, label: string): HTMLButtonElement {
   return button;
 }
 
-/** An undo, redo or clear button: icon plus visible label (hidden in a side rail). */
-export function createActionButton(action: HistoryAction, label: string): HTMLButtonElement {
+/** An undo, redo, clear or download button: icon plus visible label (hidden in a side rail). */
+export function createActionButton(action: HistoryAction | 'download', label: string): HTMLButtonElement {
   const button = baseButton(action, label);
   button.innerHTML = ICONS[action];
   const text = document.createElement('span');

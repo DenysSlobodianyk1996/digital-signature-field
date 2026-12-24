@@ -50,7 +50,7 @@ The colour, width and pressure settings used to draw new strokes.
 ## Actions
 
 **Action**:
-A command the signature field can perform: undo, redo or clear (plus the pen options: colour and width).
+A command the signature field can perform: undo, redo, clear or download (plus the pen options: colour and width).
 _Avoid_: Button (a button only triggers an action)
 
 **Built-in action**:
@@ -65,6 +65,10 @@ Re-applies the history entry most recently undone.
 **Clear**:
 Removes all ink, base layer included, as one undoable history entry.
 _Avoid_: Reset (reset means returning a form to its initial value)
+
+**Download**:
+Saves the ink as a PNG file on the signer's device. It changes neither the ink nor the history, so it is not undoable and works while the field is readonly.
+_Avoid_: Export (the methods that return a data URL or signature data), save
 
 **History**:
 The ordered list of undoable entries (strokes and clears) made since the last value was loaded.

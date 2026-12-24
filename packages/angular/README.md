@@ -104,8 +104,9 @@ Every element setting is an input with the element property's name ([API referen
 | `background`, `penColor` | CSS colour |
 | `penWidth`, `smoothing`, `minStrokes`, `minStrokeLength`, `historyLimit` | `number` |
 | `pressure` | `boolean` |
-| `actions` | space-separated tokens: `undo redo clear color width`, or `none` |
+| `actions` | space-separated tokens: `undo redo clear color width download`, or `none` |
 | `actionsPosition` | `'bottom' \| 'top' \| 'start' \| 'end'` |
+| `downloadFilename` | `string`, without `.png` (default `signature`) |
 | `labels` | `Partial<Labels>` |
 | `penColors` | `string[]` |
 | `styles` | `string \| CSSStyleSheet \| Array<string \| CSSStyleSheet>` |
@@ -131,10 +132,10 @@ Get the component with `viewChild(DsfSignature)` to build an external toolbar or
 readonly signature = viewChild.required(DsfSignature);
 
 undo() { this.signature().undo(); }
-async download() { const png = await this.signature().toPNG({ scale: 2 }); /* … */ }
+async save() { await this.signature().download({ filename: 'contract-42' }); } // contract-42.png
 ```
 
-`undo()`, `redo()`, `clear()`, `toSVG()`, `toPNG({ scale? })`, `toJSON()` and `focus()`. They work in the browser once the view has rendered; before that (and on the server) they throw.
+`undo()`, `redo()`, `clear()`, `toSVG()`, `toPNG({ scale? })`, `toJSON()`, `download({ filename?, scale? })` and `focus()`. They work in the browser once the view has rendered; before that (and on the server) they throw.
 
 ## Server-side rendering
 

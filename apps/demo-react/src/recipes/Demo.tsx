@@ -74,7 +74,7 @@ export function Demo() {
         title="Actions bar above, with pen options"
         description={
           <>
-            <code>actions="color width undo redo clear"</code>, <code>actionsPosition="top"</code>,{' '}
+            <code>actions="color width undo redo clear download"</code>, <code>actionsPosition="top"</code>,{' '}
             <code>penColors</code> and <code>pressure</code>.
           </>
         }

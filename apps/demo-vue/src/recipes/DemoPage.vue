@@ -90,7 +90,7 @@ function onDefaultChange(event: Event) {
 
   <RecipeCard data-testid="pen-options" heading="Actions bar above, with pen options" :files="files.penOptions">
     <template #description>
-      <code>actions="color width undo redo clear"</code>, <code>actions-position="top"</code>,
+      <code>actions="color width undo redo clear download"</code>, <code>actions-position="top"</code>,
       <code>penColors</code> and <code>pressure</code>.
     </template>
     <PenOptions v-model="penOptionsValue" />

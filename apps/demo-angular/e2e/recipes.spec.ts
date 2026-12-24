@@ -128,6 +128,16 @@ test('pen options: the top bar offers ink colours', async ({ page }) => {
   await expect(section.locator('[part~="action-color"]')).toHaveCount(3);
 });
 
+test('the download action saves the signature as signature.png', async ({ page }) => {
+  const section = page.getByTestId('pen-options');
+  const button = section.getByRole('button', { name: 'Download' });
+  await expect(button).toBeDisabled();
+  await drawIn(page, section);
+  const download = page.waitForEvent('download');
+  await button.click();
+  expect((await download).suggestedFilename()).toBe('signature.png');
+});
+
 test('custom styles: custom properties, ::part() and the styles sheet all reach the field', async ({ page }) => {
   const section = page.getByTestId('custom-styles');
   const style = (selector: string, property: string) =>

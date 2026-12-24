@@ -33,7 +33,7 @@ Each card is a shell ([`RecipeCard.ts`](src/recipes/RecipeCard.ts), filled in [`
 | **Headless with the app's own toolbar** | [4](../../docs/variants/04-headless-external-toolbar.md) | `actions="none"`; the app's Undo / Redo / Start over buttons call `undo()`, `redo()`, `clear()` through a template ref and are enabled from `@dsf-history-change`. | [`HeadlessToolbar.vue`](src/examples/HeadlessToolbar.vue) |
 | **Custom styles** | — | Custom properties and `::part()` from the app stylesheet (`.fancy-signature` in [`custom-styles.css`](src/examples/custom-styles.css)), plus a sheet passed with `:styles.prop`. | [`CustomStyles.vue`](src/examples/CustomStyles.vue), [`custom-styles.css`](src/examples/custom-styles.css) |
 | **Preview + dialog** | [5](../../docs/variants/05-preview-and-dialog.md) | The form shows an `<img>` preview; a native `<dialog>` edits a `draft` copy. **Save** copies the draft into the form state, **Cancel** discards it. | [`PreviewDialog.vue`](src/examples/PreviewDialog.vue) |
-| **Actions bar above, with pen options** | [2](../../docs/variants/02-top-bar-pen-options.md) | `actions="color width undo redo clear"`, `actions-position="top"`, `:penColors.prop` and `pressure`. | [`PenOptions.vue`](src/examples/PenOptions.vue) |
+| **Actions bar above, with pen options** | [2](../../docs/variants/02-top-bar-pen-options.md) | `actions="color width undo redo clear download"`, `actions-position="top"`, `:penColors.prop` and `pressure`. | [`PenOptions.vue`](src/examples/PenOptions.vue) |
 | **Side rail, right to left** | [3](../../docs/variants/03-side-rail.md) | `actions-position="end"` with `dir="rtl"` (the rail moves to the left) and Hebrew `:labels.prop`. | [`SideRail.vue`](src/examples/SideRail.vue) |
 
 ## Tests

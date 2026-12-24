@@ -2,7 +2,7 @@
 
 ![Variant 2 wireframe](./02-top-bar-pen-options.svg)
 
-A top bar with ink colour swatches (`penColors`), three pen widths, and Undo / Redo / Clear. Unavailable actions (here Redo) render disabled. A new colour or width applies to the **next** stroke only; existing strokes keep theirs.
+A top bar with ink colour swatches (`penColors`), three pen widths, and Undo / Redo / Clear. Unavailable actions (here Redo) render disabled. A new colour or width applies to the **next** stroke only; existing strokes keep theirs. The demo apps also add the opt-in `download` action (not in the wireframe), which saves the signature as a PNG file.
 
 **Use when:** users sign documents and choose an ink colour, e.g. blue for "wet-ink" look.
 

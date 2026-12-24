@@ -15,7 +15,7 @@ export function PenOptions({ onChange }: { onChange: (value: string | null) => v
   return (
     <digital-signature-field
       ref={ref}
-      actions="color width undo redo clear"
+      actions="color width undo redo clear download"
       actionsPosition="top"
       penColors={['#000', '#1a3fbf', '#b91c1c']}
       pressure

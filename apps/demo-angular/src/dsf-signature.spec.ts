@@ -40,6 +40,7 @@ class TwoWayHost {
     [historyLimit]="5"
     actions="undo redo clear color"
     actionsPosition="top"
+    downloadFilename="contract-42"
     [labels]="labels"
     [penColors]="penColors"
     styles=":host { --dsf-height: 120px; }"
@@ -93,6 +94,7 @@ describe('<dsf-signature> inputs', () => {
     expect(field.historyLimit).toBe(5);
     expect(field.actions).toBe('undo redo clear color');
     expect(field.actionsPosition).toBe('top');
+    expect(field.downloadFilename).toBe('contract-42');
     expect(field.labels.undo).toBe('Rückgängig');
     expect(field.penColors).toEqual(['#1a3fbf', '#c00']);
     expect(field.styles).toBe(':host { --dsf-height: 120px; }');
@@ -240,5 +242,24 @@ describe('<dsf-signature> methods', () => {
     const data = signature.toJSON() as SignatureData;
     expect(data.version).toBe(1);
     expect(data.strokes).toHaveLength(1);
+  });
+
+  it('downloads the signature as a PNG file', async () => {
+    const files: string[] = [];
+    const click = HTMLAnchorElement.prototype.click;
+    HTMLAnchorElement.prototype.click = function (this: HTMLAnchorElement) {
+      files.push(this.download);
+    };
+    try {
+      const { fixture, host, field } = await render(TwoWayHost);
+      await host.signature().download();
+      expect(files).toEqual([]);
+      draw(field);
+      await fixture.whenStable();
+      await host.signature().download({ filename: 'contract-42' });
+      expect(files).toEqual(['contract-42.png']);
+    } finally {
+      HTMLAnchorElement.prototype.click = click;
+    }
   });
 });

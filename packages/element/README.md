@@ -59,7 +59,8 @@ digital-signature-field::part(action-clear) { color: crimson; }
 
 | Want | Set |
 | --- | --- |
-| Which buttons | `actions="undo redo clear"` · `"none"` for headless |
+| Which buttons | `actions="undo redo clear download"` · `"none"` for headless |
+| Downloaded file | `download-filename="contract-42"` saves `contract-42.png` (default `signature.png`) |
 | Where | `actions-position="bottom\|top\|start\|end"` |
 | Value type | `value-format="svg\|png\|json"` |
 | Export background | `background="transparent"` (default) · `"#fff"` · any CSS colour |
@@ -67,7 +68,7 @@ digital-signature-field::part(action-clear) { color: crimson; }
 | Validity | `required`, `min-strokes`, `min-stroke-length` |
 | Translations | `labels` property |
 
-Methods: `undo()`, `redo()`, `clear()`, `toSVG()`, `toPNG({ scale? })`, `toJSON()`. Events: `change` (`{ value }`), `dsf-history-change`, `dsf-stroke-start`, `dsf-stroke-end`. Everything else is in the [API reference](https://github.com/DenysSlobodianyk1996/digital-signature-field/blob/main/docs/api.md).
+Methods: `undo()`, `redo()`, `clear()`, `toSVG()`, `toPNG({ scale? })`, `toJSON()`, `download({ filename?, scale? })`. Events: `change` (`{ value }`), `dsf-history-change`, `dsf-stroke-start`, `dsf-stroke-end`. Everything else is in the [API reference](https://github.com/DenysSlobodianyk1996/digital-signature-field/blob/main/docs/api.md).
 
 ## Versioning
 

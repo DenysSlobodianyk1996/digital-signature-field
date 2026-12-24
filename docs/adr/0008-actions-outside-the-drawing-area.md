@@ -7,3 +7,7 @@ Nothing is ever drawn over the drawing area: built-in buttons go in an actions b
 3. **External toolbar.** The methods `undo()`, `redo()` and `clear()` plus the `dsf-history-change` event (`canUndo`, `canRedo`, `empty`) let any app build its own controls. `actions="none"` is headless mode.
 
 Built-in buttons have inline SVG icons, labels that can be changed through the `labels` property, and `aria-label`s. They follow `dir` (RTL) and are disabled when the action is unavailable or the field is disabled or readonly. Keyboard shortcuts: Ctrl/Cmd+Z undoes; Ctrl/Cmd+Shift+Z and Ctrl/Cmd+Y redo. Both work while focus is inside the field.
+
+## Addition: download
+
+The opt-in `download` action (never in the default `actions`) and the `download()` method save the signature as a PNG file, at twice the drawing-area size so it stays sharp on high-density screens and in documents. It leaves the ink alone, so unlike the other actions it stays available while the field is readonly. The button is disabled while the field is empty or disabled.

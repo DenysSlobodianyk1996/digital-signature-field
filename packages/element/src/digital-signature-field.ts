@@ -12,6 +12,7 @@ import {
   type HistoryAction,
   type Labels,
 } from './actions';
+import { baseFilename, DEFAULT_DOWNLOAD_FILENAME, DOWNLOAD_SCALE, savePng } from './download';
 import { FormField } from './form';
 import { History } from './history';
 import { STYLING_CSS, toStyleSheets, type Styles } from './styles';
@@ -177,6 +178,7 @@ const UPGRADED_PROPERTIES = [
   'minStrokes',
   'actions',
   'actionsPosition',
+  'downloadFilename',
   'labels',
   'penColors',
   'styles',
@@ -437,7 +439,7 @@ export class DigitalSignatureFieldElement extends HTMLElement {
     this.toggleAttribute('disabled', Boolean(value));
   }
 
-  /** Shows the ink but blocks drawing and all actions. The value is still submitted. */
+  /** Shows the ink but blocks drawing and all actions except download. The value is still submitted. */
   get readOnly(): boolean {
     return this.hasAttribute('readonly');
   }
@@ -490,7 +492,7 @@ export class DigitalSignatureFieldElement extends HTMLElement {
     return this.#formField.reportValidity();
   }
 
-  /** Space-separated built-in actions: `undo`, `redo`, `clear`, `color`, `width`, or `none` (headless mode). */
+  /** Space-separated built-in actions: `undo`, `redo`, `clear`, `color`, `width`, `download`, or `none` (headless mode). */
   get actions(): string {
     return this.getAttribute('actions') ?? DEFAULT_ACTIONS;
   }
@@ -507,6 +509,15 @@ export class DigitalSignatureFieldElement extends HTMLElement {
 
   set actionsPosition(value: ActionsPosition) {
     this.setAttribute('actions-position', value);
+  }
+
+  /** File name of a downloaded signature, without the extension: `.png` is always added. */
+  get downloadFilename(): string {
+    return baseFilename(this.getAttribute('download-filename')) || DEFAULT_DOWNLOAD_FILENAME;
+  }
+
+  set downloadFilename(value: string) {
+    this.setAttribute('download-filename', value);
   }
 
   /** Texts of the built-in buttons, the drawing area's name and the status messages. Unset keys stay English. */
@@ -607,6 +618,16 @@ export class DigitalSignatureFieldElement extends HTMLElement {
     return toPngDataUrl(ink, this.#exportOptions, scale);
   }
 
+  /**
+   * Saves the signature as a PNG file, `scale` times the drawing-area size (default 2), whatever `valueFormat`
+   * is. `filename` (without `.png`) overrides `downloadFilename`. Does nothing while the field is empty.
+   */
+  async download({ filename, scale = DOWNLOAD_SCALE }: { filename?: string; scale?: number } = {}): Promise<void> {
+    if (this.empty) return;
+    const name = baseFilename(filename) || this.downloadFilename;
+    savePng(await this.toPNG({ scale }), name);
+  }
+
   /** Lossless signature data, or `null` while the field is empty, whatever `valueFormat` is. */
   toJSON(): SignatureData | null {
     const ink = this.#inkToExport;
@@ -687,7 +708,8 @@ export class DigitalSignatureFieldElement extends HTMLElement {
 
   /**
    * Disables every built-in button while the field is disabled or readonly, and each history button while
-   * its action would do nothing. Marks the swatch and width matching the current pen as pressed.
+   * its action would do nothing. Download leaves the ink alone, so it stays available while readonly.
+   * Marks the swatch and width matching the current pen as pressed.
    */
   #updateActionButtons(): void {
     const locked = this.#locked;
@@ -706,6 +728,8 @@ export class DigitalSignatureFieldElement extends HTMLElement {
       } else if (action === 'width') {
         button.setAttribute('aria-pressed', String(Number(value) === this.penWidth));
         button.disabled = locked;
+      } else if (action === 'download') {
+        button.disabled = this.#formDisabled || this.disabled || this.empty;
       } else {
         button.disabled = locked || !available[action as HistoryAction];
       }
@@ -726,6 +750,7 @@ export class DigitalSignatureFieldElement extends HTMLElement {
     const value = button.dataset['value'] ?? '';
     if (action === 'color') this.penColor = value;
     else if (action === 'width') this.penWidth = Number(value);
+    else if (action === 'download') void this.download();
     else this.#run(action as HistoryAction);
   };
 

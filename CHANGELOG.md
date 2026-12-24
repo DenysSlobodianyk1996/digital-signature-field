@@ -1,3 +1,13 @@
+## 2.1.0 (2026-12-24)
+
+### 🚀 Features
+
+- **element:** add a download action that saves the signature as a PNG file ([#39](https://github.com/DenysSlobodianyk1996/digital-signature-field/pull/39))
+
+### ❤️ Thank You
+
+- Denys Slobodianyk @DenysSlobodianyk1996
+
 # 2.0.0 (2026-12-15)
 
 ### 🚀 Features

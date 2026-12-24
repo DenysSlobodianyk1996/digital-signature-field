@@ -1,6 +1,6 @@
 {
   "name": "@digital-signature-field/element",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "A hand-drawn signature as a form field: a dependency-free <digital-signature-field> custom element with undo, redo, clear and PNG download.",
   "keywords": [
     "signature",

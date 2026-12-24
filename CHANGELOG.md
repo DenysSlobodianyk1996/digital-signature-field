@@ -1,3 +1,13 @@
+## 2.1.1 (2026-12-24)
+
+### 🩹 Fixes
+
+- mention PNG download in the package descriptions and READMEs ([#40](https://github.com/DenysSlobodianyk1996/digital-signature-field/pull/40))
+
+### ❤️ Thank You
+
+- Denys Slobodianyk @DenysSlobodianyk1996
+
 ## 2.1.0 (2026-12-24)
 
 ### 🚀 Features

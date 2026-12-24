@@ -1,6 +1,6 @@
 {
   "name": "@digital-signature-field/angular",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Angular wrapper (<dsf-signature>) for the <digital-signature-field> custom element: a hand-drawn signature as a form field, with PNG download. Angular 17.2+.",
   "keywords": [
     "angular",

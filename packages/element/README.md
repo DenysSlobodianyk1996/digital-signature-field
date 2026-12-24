@@ -6,6 +6,7 @@
 - **Native Pointer Events**: mouse, touch and pen, with smoothing and optional pressure.
 - **Configurable value**: SVG data URL (default), PNG data URL, or lossless JSON. `null` while empty.
 - **Undo / redo / clear**, kept outside the drawing area: built-in buttons, your own buttons in slots, or an external toolbar.
+- **PNG download**: add the opt-in `download` action, or call `download()`, to save the signature as `signature.png` or under your own file name.
 - **Shadow DOM, still styleable**: CSS custom properties, `::part()`, injected style sheets.
 - **Accessible**: keyboard shortcuts, ARIA labels and live status, RTL.
 

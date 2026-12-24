@@ -1,7 +1,7 @@
 {
   "name": "@digital-signature-field/element",
   "version": "2.1.0",
-  "description": "A hand-drawn signature as a form field: a dependency-free <digital-signature-field> custom element.",
+  "description": "A hand-drawn signature as a form field: a dependency-free <digital-signature-field> custom element with undo, redo, clear and PNG download.",
   "keywords": [
     "signature",
     "signature-pad",
@@ -11,7 +11,9 @@
     "form-associated",
     "form-field",
     "pointer-events",
-    "svg"
+    "svg",
+    "png",
+    "download"
   ],
   "homepage": "https://denysslobodianyk1996.github.io/digital-signature-field/",
   "bugs": {

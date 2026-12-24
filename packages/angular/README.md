@@ -1,6 +1,6 @@
 # @digital-signature-field/angular
 
-`<dsf-signature>`: an Angular wrapper for the [`<digital-signature-field>`](https://www.npmjs.com/package/@digital-signature-field/element) custom element, a hand-drawn signature that works as a form field. One package supports Angular 17.2 and later.
+`<dsf-signature>`: an Angular wrapper for the [`<digital-signature-field>`](https://www.npmjs.com/package/@digital-signature-field/element) custom element, a hand-drawn signature that works as a form field. One package supports Angular 17.2 and later. Signers can undo, redo and clear, and save the signature as a PNG file with the opt-in `download` action.
 
 [Live demos](https://denysslobodianyk1996.github.io/digital-signature-field/) ([Angular](https://denysslobodianyk1996.github.io/digital-signature-field/angular/), [Angular 17](https://denysslobodianyk1996.github.io/digital-signature-field/angular-17/)) · [API reference](https://github.com/DenysSlobodianyk1996/digital-signature-field/blob/main/docs/api.md) · [Source](https://github.com/DenysSlobodianyk1996/digital-signature-field)
 

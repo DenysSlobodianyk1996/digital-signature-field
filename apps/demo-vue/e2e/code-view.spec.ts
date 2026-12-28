@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const SVG_DATA_URL = /^data:image\/svg\+xml;base64,.+/;
 
-// The Preview | Code toggle (<dsf-demo-code>, packages/demo-styles) on every recipe card. The code view must
+// The "View code" button (<dsf-demo-code>, packages/demo-styles) on every example. The code panel must
 // show the example files exactly as they are on disk: the page imports the same files as raw text.
 // Its behaviour in depth (aria-pressed, keyboard, Copy, scrolling) is covered by the HTML demo's e2e.
 const source = (path: string) => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
@@ -21,8 +21,7 @@ const cards: Record<string, [name: string, path: string][]> = {
   'side-rail': [['SideRail.vue', 'examples/SideRail.vue']],
 };
 
-const toggle = (card: Locator, name: 'Preview' | 'Code') =>
-  card.getByRole('group', { name: 'View' }).getByRole('button', { name, exact: true });
+const viewCode = (card: Locator) => card.getByRole('button', { name: 'View code' });
 /** The text of the card's visible code (the active file tab), exactly as rendered. */
 const shownCode = (card: Locator) => card.getByRole('tabpanel').locator('code').textContent();
 
@@ -31,9 +30,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const [id, files] of Object.entries(cards)) {
-  test(`${id}: Code shows one tab per example file, with the file's text`, async ({ page }) => {
+  test(`${id}: the code shows one tab per example file, with the file's text`, async ({ page }) => {
+    await page.goto(`./#${id}`);
     const card = page.getByTestId(id);
-    await toggle(card, 'Code').click();
+    await viewCode(card).click();
     const tabs = card.getByRole('tab');
     await expect(tabs).toHaveText(files.map(([name]) => name));
     for (const [i, [, path]] of files.entries()) {
@@ -56,22 +56,24 @@ async function drawIn(page: Page, scope: Locator): Promise<void> {
 }
 
 for (const id of ['default', 'headless', 'custom-styles', 'pen-options', 'side-rail']) {
-  test(`${id}: draw, switch to Code and back, the drawn value is still there`, async ({ page }) => {
+  test(`${id}: open and close the code, the drawn value is still there`, async ({ page }) => {
+    await page.goto(`./#${id}`);
     const card = page.getByTestId(id);
     const value = card.getByTestId('value');
     await drawIn(page, card);
     await expect(value).toHaveText(SVG_DATA_URL);
     const drawn = await value.textContent();
 
-    await toggle(card, 'Code').click();
-    await expect(card.locator('digital-signature-field')).toBeHidden();
-    await toggle(card, 'Preview').click();
+    await viewCode(card).click();
+    await expect(card.locator('digital-signature-field')).toBeVisible();
+    await viewCode(card).click();
     await expect(value).toHaveText(drawn!);
     await expect(card.locator('digital-signature-field')).toBeVisible();
   });
 }
 
-test('dialog: save a signature, switch to Code and back, the saved value is still there', async ({ page }) => {
+test('dialog: save a signature, open and close the code, the saved value is still there', async ({ page }) => {
+  await page.goto('./#dialog');
   const card = page.getByTestId('dialog');
   const dialog = card.getByRole('dialog');
   const value = card.getByTestId('value');
@@ -81,8 +83,8 @@ test('dialog: save a signature, switch to Code and back, the saved value is stil
   await expect(value).toHaveText(SVG_DATA_URL);
   const saved = await value.textContent();
 
-  await toggle(card, 'Code').click();
-  await toggle(card, 'Preview').click();
+  await viewCode(card).click();
+  await viewCode(card).click();
   await expect(value).toHaveText(saved!);
   await expect(card.getByRole('img', { name: 'Signature preview' })).toBeVisible();
 });

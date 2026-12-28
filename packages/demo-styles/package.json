@@ -8,6 +8,10 @@
     "./demo-code.js": {
       "types": "./dist/demo-code.d.ts",
       "default": "./dist/demo-code.js"
+    },
+    "./demo-shell.js": {
+      "types": "./dist/demo-shell.d.ts",
+      "default": "./dist/demo-shell.js"
     }
   }
 }

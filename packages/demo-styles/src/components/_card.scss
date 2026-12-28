@@ -1,35 +1,29 @@
-// One recipe per card. The bare elements a README recipe renders (form, img, output, details, dialog)
-// are styled from here, so the recipe files need no classes.
-.dsf-demo-card {
-  background: var(--surface);
-  border-radius: var(--radius-l);
-  padding: var(--space-6);
-  box-shadow: var(--elevation-1);
-  display: grid;
-  gap: var(--space-4);
-  min-width: 0;
+// One example per card; <dsf-demo-code> draws the frame (_demo-code.scss). The bare elements a README recipe
+// renders (form, img, output, details, dialog) are styled from here, so the recipe files need no classes.
+@use '../examples' as *;
 
-  @media (max-width: 600px) {
-    padding: var(--space-4);
+// Only the example the shell names is shown. The others stay in the page, with their state.
+@each $id in $examples {
+  dsf-demo-shell[data-example='#{$id}'] .dsf-demo-card:not([data-recipe='#{$id}']) {
+    display: none;
   }
+}
+
+.dsf-demo-card {
+  min-width: 0;
 
   h2 {
     margin: 0;
-    font-size: 20px;
-    line-height: 28px;
-    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
   }
 
   h3 {
     margin: 0;
     font-size: 18px;
     line-height: 24px;
-    font-weight: 600;
-  }
-
-  > p {
-    margin: -8px 0 0;
-    color: var(--muted);
+    font-weight: 500;
   }
 
   code {
@@ -39,18 +33,13 @@
     border-radius: 6px;
   }
 
-  a {
-    color: var(--primary);
-  }
-
   form {
     display: grid;
     gap: var(--space-3);
   }
 
   form > button,
-  form > img,
-  > button {
+  form > img {
     justify-self: start;
   }
 
@@ -94,7 +83,6 @@
     padding: var(--space-6);
     background: var(--surface);
     color: var(--on-surface);
-    box-shadow: var(--elevation-1);
 
     &[open] {
       display: grid;
@@ -102,7 +90,7 @@
     }
 
     &::backdrop {
-      background: rgb(21 22 27 / 0.5);
+      background: rgb(0 0 0 / 0.5);
     }
   }
 }

@@ -24,30 +24,25 @@
           return true;
         })();
         if (redirected) return;
+        try { document.documentElement.dataset.theme = localStorage.getItem('dsf-demo-theme') || ''; } catch (e) {}
         var link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = '%SITE_BASE%demo-styles.css';
         document.head.appendChild(link);
+        var script = document.createElement('script');
+        script.type = 'module';
+        script.src = '%SITE_BASE%demo-site.js';
+        document.head.appendChild(script);
       })();
     </script>
     <noscript><link rel="stylesheet" href="%SITE_BASE%demo-styles.css" /></noscript>
   </head>
   <body class="dsf-demo-page">
-    <header class="dsf-demo-appbar">
+    %TOP_BAR%
+    <main class="dsf-demo-home">
       <h1>Page not found</h1>
-      <span class="dsf-demo-spacer"></span>
-      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">GitHub</a>
-    </header>
-    <main class="dsf-demo-main">
-      <p class="dsf-demo-intro">There is no page at this address.</p>
-      <nav class="dsf-demo-index" aria-label="Demos">
-        <a href="%SITE_BASE%"><strong>All demos</strong><span aria-hidden="true">Angular, React, Vue and HTML</span></a>
-      </nav>
+      <p>There is no page at this address. <a href="%SITE_BASE%">See all examples</a></p>
     </main>
-    <footer class="dsf-demo-footer">
-      <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">GitHub</a>
-      <a href="https://www.npmjs.com/package/@digital-signature-field/element">npm · element</a>
-      <a href="https://www.npmjs.com/package/@digital-signature-field/angular">npm · angular</a>
-    </footer>
+    %FOOTER%
   </body>
 </html>

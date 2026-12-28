@@ -16,7 +16,7 @@ declare module 'react' {
 }
 
 /**
- * A recipe card's shell: heading, description and the Preview | Code toggle (`<dsf-demo-code>`) around the
+ * A recipe card's shell: description, heading and the example viewer (`<dsf-demo-code>`) around the
  * card body (the example and its value panel). The code view shows `files`, the example's source texts.
  */
 export function RecipeCard({
@@ -35,10 +35,10 @@ export function RecipeCard({
   children: ReactNode;
 }) {
   return (
-    <section className="dsf-demo-card" data-testid={id} ref={ref}>
+    <section className="dsf-demo-card" data-recipe={id} data-testid={id} ref={ref}>
       <dsf-demo-code files={files}>
+        <p slot="lead">{description}</p>
         <h2 slot="header">{title}</h2>
-        <p slot="header">{description}</p>
         {children}
       </dsf-demo-code>
     </section>

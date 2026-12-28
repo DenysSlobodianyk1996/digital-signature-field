@@ -46,12 +46,7 @@ function onDefaultChange(event: Event) {
 </script>
 
 <template>
-  <p class="dsf-demo-intro">
-    Vue 3 with Vite: the element is a native custom element, bound with <code>:value</code>, <code>.prop</code> and
-    <code>@change</code>.
-  </p>
-
-  <RecipeCard data-testid="default" heading="Default" :files="files.default" @change="onDefaultChange">
+  <RecipeCard data-recipe="default" data-testid="default" heading="Default" :files="files.default" @change="onDefaultChange">
     <template #description>
       The default layout, actions bar below the drawing area, in a native form with <code>required</code>. This is the
       README's Vue recipe.
@@ -60,7 +55,7 @@ function onDefaultChange(event: Event) {
     <ValueView :value="defaultValue" :image="false" />
   </RecipeCard>
 
-  <RecipeCard data-testid="headless" heading="Headless with the app's own toolbar" :files="files.headless">
+  <RecipeCard data-recipe="headless" data-testid="headless" heading="Headless with the app's own toolbar" :files="files.headless">
     <template #description>
       <code>actions="none"</code> hides the built-in bar. The buttons below call <code>undo()</code>,
       <code>redo()</code> and <code>clear()</code>, and <code>dsf-history-change</code> enables them.
@@ -69,7 +64,7 @@ function onDefaultChange(event: Event) {
     <ValueView :value="headlessValue" />
   </RecipeCard>
 
-  <RecipeCard data-testid="custom-styles" heading="Custom styles" :files="files.customStyles">
+  <RecipeCard data-recipe="custom-styles" data-testid="custom-styles" heading="Custom styles" :files="files.customStyles">
     <template #description>
       Custom properties and <code>::part()</code> in the app's stylesheet (<code>.fancy-signature</code>), plus an extra
       sheet through the <code>styles</code> property.
@@ -78,7 +73,7 @@ function onDefaultChange(event: Event) {
     <ValueView :value="styledValue" />
   </RecipeCard>
 
-  <RecipeCard data-testid="dialog" heading="Preview + dialog" :files="files.dialog">
+  <RecipeCard data-recipe="dialog" data-testid="dialog" heading="Preview + dialog" :files="files.dialog">
     <template #description>
       The form shows the value as an <code>&lt;img&gt;</code>. The dialog edits a copy: <b>Save</b> copies it into the
       form, <b>Cancel</b> discards it.
@@ -88,7 +83,7 @@ function onDefaultChange(event: Event) {
     <ValueView :value="dialogValue" :image="false" />
   </RecipeCard>
 
-  <RecipeCard data-testid="pen-options" heading="Actions bar above, with pen options" :files="files.penOptions">
+  <RecipeCard data-recipe="pen-options" data-testid="pen-options" heading="Actions bar above, with pen options" :files="files.penOptions">
     <template #description>
       <code>actions="color width undo redo clear download"</code>, <code>actions-position="top"</code>,
       <code>penColors</code> and <code>pressure</code>.
@@ -97,7 +92,7 @@ function onDefaultChange(event: Event) {
     <ValueView :value="penOptionsValue" />
   </RecipeCard>
 
-  <RecipeCard data-testid="side-rail" heading="Side rail, right to left" :files="files.sideRail">
+  <RecipeCard data-recipe="side-rail" data-testid="side-rail" heading="Side rail, right to left" :files="files.sideRail">
     <template #description>
       <code>actions-position="end"</code> with <code>dir="rtl"</code>: the rail moves to the left. Labels are translated
       through <code>labels</code>.

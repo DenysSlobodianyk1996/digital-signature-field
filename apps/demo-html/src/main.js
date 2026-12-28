@@ -1,10 +1,11 @@
-// The page shell, a plain ES module with no bundler. Each recipe card names its example files in
+// The cards, a plain ES module with no bundler. Each recipe card names its example files in
 // `data-example` (src/examples/); this script fetches them, inserts the markup into the card, imports the
-// module, and gives the same fetched texts to the card's <dsf-demo-code> (the Preview | Code toggle), so
+// module, and gives the same fetched texts to the card's <dsf-demo-code> (the example viewer), so
 // each example exists once. The shell also fills the card's value panel from the example's value.
 // URLs are relative: the page works under any base path.
 import '@digital-signature-field/element'; // registers <digital-signature-field> (import map in index.html)
-import './demo-code.js'; // registers <dsf-demo-code> (packages/demo-styles)
+import './demo-shell.js'; // registers <dsf-demo-shell>, the page around the cards (packages/demo-styles)
+import './demo-code.js'; // registers <dsf-demo-code>, the example viewer
 
 /** Shows a value in a card's value panel: the `<img>` preview, if it has one (values are data URLs), and the raw text. */
 function showValue(panel, value) {

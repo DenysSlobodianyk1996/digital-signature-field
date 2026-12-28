@@ -52,6 +52,7 @@ test('an empty required field blocks the submit', async ({ page }) => {
 });
 
 test('headless: the page toolbar drives the field and follows dsf-history-change', async ({ page }) => {
+  await page.goto('./#headless');
   const section = page.getByTestId('headless');
   const undo = section.getByRole('button', { name: 'Undo' });
   const redo = section.getByRole('button', { name: 'Redo' });
@@ -88,6 +89,7 @@ test('headless: the page toolbar drives the field and follows dsf-history-change
 });
 
 test('dialog: Save copies the dialog value into the page, Cancel discards it', async ({ page }) => {
+  await page.goto('./#dialog');
   const section = page.getByTestId('dialog');
   const dialog = section.getByRole('dialog');
   await expect(rawValue(section)).toHaveText('null');
@@ -119,6 +121,7 @@ test('dialog: Save copies the dialog value into the page, Cancel discards it', a
 
 for (const id of ['custom-styles', 'pen-options', 'side-rail']) {
   test(`${id}: the section shows the value as an image and as raw text`, async ({ page }) => {
+    await page.goto(`./#${id}`);
     const section = page.getByTestId(id);
     await drawIn(page, section);
     await expect(preview(section)).toBeVisible();
@@ -128,12 +131,14 @@ for (const id of ['custom-styles', 'pen-options', 'side-rail']) {
 }
 
 test('variants 2 and 3: top bar with ink colours, RTL side rail with translated labels', async ({ page }) => {
+  await page.goto('./#pen-options');
   const pen = page.getByTestId('pen-options');
   const penArea = (await pen.locator('[part~="area"]').boundingBox())!;
   const bar = (await pen.locator('[part~="actions"]').boundingBox())!;
   expect(bar.y + bar.height).toBeLessThanOrEqual(penArea.y + 1);
   await expect(pen.locator('[part~="action-color"]')).toHaveCount(3);
 
+  await page.goto('./#side-rail');
   const rail = page.getByTestId('side-rail');
   const railArea = (await rail.locator('[part~="area"]').boundingBox())!;
   const actions = (await rail.locator('[part~="actions"]').boundingBox())!;
@@ -142,6 +147,7 @@ test('variants 2 and 3: top bar with ink colours, RTL side rail with translated 
 });
 
 test('the download action saves the signature as signature.png', async ({ page }) => {
+  await page.goto('./#pen-options');
   const section = page.getByTestId('pen-options');
   const button = section.getByRole('button', { name: 'Download' });
   await expect(button).toBeDisabled();
@@ -152,6 +158,7 @@ test('the download action saves the signature as signature.png', async ({ page }
 });
 
 test('custom styles: custom properties, ::part() and the styles sheet all reach the field', async ({ page }) => {
+  await page.goto('./#custom-styles');
   const section = page.getByTestId('custom-styles');
   const style = (selector: string, property: string) =>
     section.locator(selector).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), property);
@@ -171,20 +178,21 @@ test('the shared demo design (demo-styles.css) styles the shell and themes the f
     locator.first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), property);
 
   expect(failed).toEqual([]);
-  expect(await css(page.locator('body'), 'background-color')).toBe('rgb(142, 142, 149)'); // canvas
+  expect(await css(page.locator('body'), 'background-color')).toBe('rgb(255, 255, 255)'); // canvas
   const appBar = page.getByRole('banner');
-  await expect(appBar.getByRole('heading', { level: 1 })).toHaveText('digital-signature-field · HTML');
-  await expect(appBar.getByRole('link', { name: 'All demos' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Default');
+  await expect(page.getByLabel('Framework')).toHaveValue('html');
+  await expect(appBar.getByRole('link', { name: 'Examples' })).toBeVisible();
   await expect(appBar.getByRole('link', { name: 'GitHub' })).toBeVisible();
   expect(await css(appBar, 'position')).toBe('sticky');
-  expect(await css(appBar, 'background-color')).toBe('rgb(38, 38, 44)'); // bar
-  expect(await css(page.getByTestId('default'), 'background-color')).toBe('rgb(232, 232, 235)'); // surface
+  expect(await css(appBar, 'background-color')).toBe('rgb(255, 255, 255)'); // canvas
+  await expect(page.getByTestId('default').getByRole('heading', { name: 'Default' })).toBeVisible();
   expect(await css(page.getByTestId('default').getByRole('button', { name: 'Submit' }), 'background-color')).toBe(
     'rgb(100, 70, 210)', // primary: the one filled button
   );
   // The field is themed globally through --dsf-*, the custom-styles recipe keeps its own look.
   expect(await css(page.getByTestId('default').locator('[part~="area"]'), 'background-color')).toBe(
-    'rgb(245, 245, 247)', // well
+    'rgb(248, 247, 251)', // well
   );
   expect(await css(page.getByTestId('custom-styles').locator('[part~="area"]'), 'background-color')).toBe(
     'rgb(248, 250, 255)',
@@ -192,9 +200,9 @@ test('the shared demo design (demo-styles.css) styles the shell and themes the f
   await expect(page.getByRole('contentinfo').getByRole('link', { name: 'GitHub' })).toBeVisible();
 });
 
-test('"All demos" links the README demo list when the page is served at the root', async ({ page }) => {
+test('"Examples" links the README demo list when the page is served at the root', async ({ page }) => {
   test.skip((process.env.DSF_DEMO_BASE ?? '/') !== '/', 'under a sub-path the link goes one level up');
-  await expect(page.getByRole('link', { name: 'All demos' })).toHaveAttribute(
+  await expect(page.getByRole('banner').getByRole('link', { name: 'Examples' })).toHaveAttribute(
     'href',
     'https://github.com/DenysSlobodianyk1996/digital-signature-field#demos',
   );
@@ -204,10 +212,12 @@ test('an example that fails to load shows an error in its own card; the other ca
   await page.route('**/examples/headless.js', (route) => route.fulfill({ status: 404, body: 'not found' }));
   await page.reload();
 
+  await page.goto('./#headless');
   const broken = page.getByTestId('headless');
   await expect(broken.getByRole('alert')).toContainText('examples/headless.js');
   await expect(broken.getByRole('alert')).toBeVisible();
 
+  await page.goto('./#pen-options');
   const section = page.getByTestId('pen-options');
   await expect(section.getByRole('alert')).toHaveCount(0);
   await drawIn(page, section);

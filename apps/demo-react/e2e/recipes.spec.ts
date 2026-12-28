@@ -24,6 +24,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('headless: the app toolbar drives the field and follows dsf-history-change', async ({ page }) => {
+  await page.goto('./#headless');
   const section = page.getByTestId('headless');
   const undo = section.getByRole('button', { name: 'Undo' });
   const redo = section.getByRole('button', { name: 'Redo' });
@@ -60,6 +61,7 @@ test('headless: the app toolbar drives the field and follows dsf-history-change'
 });
 
 test('dialog: Save copies the dialog value into the form, Cancel discards it', async ({ page }) => {
+  await page.goto('./#dialog');
   const section = page.getByTestId('dialog');
   const dialog = section.getByRole('dialog');
   await expect(rawValue(section)).toHaveText('null');
@@ -93,6 +95,7 @@ test('dialog: Save copies the dialog value into the form, Cancel discards it', a
 
 for (const id of ['custom-styles', 'pen-options', 'side-rail']) {
   test(`${id}: the section shows the value as an image and as raw text`, async ({ page }) => {
+    await page.goto(`./#${id}`);
     const section = page.getByTestId(id);
     await drawIn(page, section);
     await expect(preview(section)).toBeVisible();
@@ -110,6 +113,7 @@ test('default: the section shows the raw value of the README recipe', async ({ p
 });
 
 test('side rail: dir="rtl" puts the rail on the left with translated labels', async ({ page }) => {
+  await page.goto('./#side-rail');
   const section = page.getByTestId('side-rail');
   const area = (await section.locator('[part~="area"]').boundingBox())!;
   const rail = (await section.locator('[part~="actions"]').boundingBox())!;
@@ -118,6 +122,7 @@ test('side rail: dir="rtl" puts the rail on the left with translated labels', as
 });
 
 test('pen options: the top bar offers ink colours', async ({ page }) => {
+  await page.goto('./#pen-options');
   const section = page.getByTestId('pen-options');
   const area = (await section.locator('[part~="area"]').boundingBox())!;
   const bar = (await section.locator('[part~="actions"]').boundingBox())!;
@@ -126,6 +131,7 @@ test('pen options: the top bar offers ink colours', async ({ page }) => {
 });
 
 test('the download action saves the signature as signature.png', async ({ page }) => {
+  await page.goto('./#pen-options');
   const section = page.getByTestId('pen-options');
   const button = section.getByRole('button', { name: 'Download' });
   await expect(button).toBeDisabled();
@@ -136,6 +142,7 @@ test('the download action saves the signature as signature.png', async ({ page }
 });
 
 test('custom styles: custom properties, ::part() and the styles sheet all reach the field', async ({ page }) => {
+  await page.goto('./#custom-styles');
   const section = page.getByTestId('custom-styles');
   const style = (selector: string, property: string) =>
     section.locator(selector).first().evaluate((el, p) => getComputedStyle(el).getPropertyValue(p), property);

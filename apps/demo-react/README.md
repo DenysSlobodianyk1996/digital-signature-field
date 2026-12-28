@@ -19,9 +19,9 @@ pnpm nx e2e demo-react       # Playwright smoke tests against the production bui
 
 ## What each card shows
 
-Every card shows the current value as an `<img>` preview (values are data URLs) and, under **Raw value**, the value itself. Its **Preview | Code** toggle (`<dsf-demo-code>` from [`demo-styles`](../../packages/demo-styles/README.md), loaded in `main.tsx`) swaps the live card for the card's example source, one tab per file.
+Every card shows the current value as an `<img>` preview (values are data URLs) and, under **Raw value**, the value itself. Its **View code** button (`<dsf-demo-code>` from [`demo-styles`](../../packages/demo-styles/README.md), loaded in `main.tsx`) opens the example's source above it, one tab per file. The page around the cards is the shared `<dsf-demo-shell>` in `index.html`, which shows the example in the URL hash (`#dialog`).
 
-Each card is a shell ([`recipes/Demo.tsx`](src/recipes/Demo.tsx): heading, description, value panel, toggle) around an example file holding only what a React app would write. The example reports its value through an `onChange` prop; the shell fills the value panel from it. The code view shows the same file, imported a second time with Vite's `?raw`, so each example exists once.
+Each card is a shell ([`recipes/Demo.tsx`](src/recipes/Demo.tsx): heading, description, value panel, viewer) around an example file holding only what a React app would write. The example reports its value through an `onChange` prop; the shell fills the value panel from it. The code view shows the same file, imported a second time with Vite's `?raw`, so each example exists once.
 
 | Card | Variant | What it demonstrates | Source |
 | --- | --- | --- | --- |

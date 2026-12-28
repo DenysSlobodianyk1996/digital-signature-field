@@ -1,18 +1,17 @@
-// <dsf-demo-code> (src/demo-code.ts): the Preview | Code toggle of a recipe card. It wraps the card's
-// content; its shadow parts are styled here, its slotted children by the card rules (light DOM).
+// <dsf-demo-code> (src/demo-code.ts): the description, then a framed viewer: title bar with the "View code"
+// button, the files when open, the running example. Its shadow parts are styled here, its slotted children by
+// the card rules (light DOM).
 dsf-demo-code {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
+  display: block;
   min-width: 0;
 
-  // The card description, now inside the header slot instead of directly in the card.
-  > p[slot='header'] {
-    margin: 0;
+  > p[slot='lead'] {
+    margin: 0 0 var(--space-5);
+    max-width: 68ch;
     color: var(--muted);
   }
 
-  // Bare buttons and images of a recipe, as directly in a card.
+  // Bare buttons and images of a recipe.
   > button,
   > img {
     justify-self: start;
@@ -25,18 +24,24 @@ dsf-demo-code {
   }
 }
 
-dsf-demo-code::part(header) {
+dsf-demo-code::part(viewer) {
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-m);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+dsf-demo-code::part(bar) {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-2) 6px var(--space-5);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--outline-variant);
 }
 
 dsf-demo-code::part(heading) {
-  display: grid;
-  gap: var(--space-1);
-  flex: 1 1 16rem;
+  flex: 1;
   min-width: 0;
 }
 
@@ -44,48 +49,58 @@ dsf-demo-code::part(preview) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
-  min-width: 0;
+  padding: 28px clamp(16px, 3vw, 32px);
 }
 
-// Segmented pill toggle: Preview | Code.
-dsf-demo-code::part(toggle) {
+dsf-demo-code::part(code-toggle) {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  border: 1px solid var(--outline);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
-
-dsf-demo-code::part(toggle-button),
-dsf-demo-code::part(tab),
-dsf-demo-code::part(copy) {
-  font: 500 14px/20px var(--font-sans);
-  height: 32px;
-  padding: 0 var(--space-4);
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  box-sizing: border-box;
   border: none;
-  background: transparent;
-  color: var(--on-surface);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--muted);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   cursor: pointer;
 }
 
-dsf-demo-code::part(toggle-button pressed) {
+dsf-demo-code::part(code-toggle):hover,
+dsf-demo-code::part(code-toggle pressed) {
   background: var(--primary-container);
   color: var(--on-primary-container);
+}
+
+dsf-demo-code::part(tab),
+dsf-demo-code::part(copy) {
+  font: 500 14px/20px var(--font-sans);
+  height: 44px;
+  padding: 0 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
 }
 
 dsf-demo-code::part(code) {
   display: block;
   min-width: 0;
-  background: var(--surface-2);
-  border-radius: var(--radius-m);
-  overflow: hidden;
+  background: var(--side);
+  border-bottom: 1px solid var(--outline-variant);
 }
 
 dsf-demo-code::part(code-bar) {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2);
+  padding-inline-end: var(--space-2);
   border-bottom: 1px solid var(--outline-variant);
 }
 
@@ -94,20 +109,20 @@ dsf-demo-code::part(tabs) {
   flex: 1;
   min-width: 0;
   overflow-x: auto;
-  gap: var(--space-1);
 }
 
 dsf-demo-code::part(tab) {
   font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 13px;
-  border-radius: var(--radius-full);
+  border-bottom: 2px solid transparent;
   color: var(--muted);
   white-space: nowrap;
 }
 
 dsf-demo-code::part(tab selected) {
-  background: var(--surface);
-  color: var(--on-surface);
+  color: var(--primary);
+  border-color: var(--primary);
 }
 
 dsf-demo-code::part(copy) {
@@ -116,7 +131,7 @@ dsf-demo-code::part(copy) {
   color: var(--primary);
 }
 
-dsf-demo-code::part(toggle-button):focus-visible,
+dsf-demo-code::part(code-toggle):focus-visible,
 dsf-demo-code::part(tab):focus-visible,
 dsf-demo-code::part(copy):focus-visible,
 dsf-demo-code::part(pre):focus-visible {
@@ -124,11 +139,14 @@ dsf-demo-code::part(pre):focus-visible {
   outline-offset: -2px;
 }
 
-// Plain text, no wrapping: long lines scroll inside the panel instead of widening the card.
+// Plain text, no wrapping: long lines scroll inside the panel instead of widening the card, and a
+// long file scrolls too, so the running example stays close.
 dsf-demo-code::part(pre) {
   margin: 0;
-  padding: var(--space-4);
-  overflow-x: auto;
+  padding: 18px;
+  max-height: 420px;
+  box-sizing: border-box;
+  overflow: auto;
   font: 13px/20px var(--font-mono);
   color: var(--on-surface);
   white-space: pre;

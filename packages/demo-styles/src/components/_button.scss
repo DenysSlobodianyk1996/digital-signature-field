@@ -1,9 +1,9 @@
 // Pill buttons. Inside a card the variant comes from the markup (a form's submit is filled, every other
 // bare button tonal); those defaults sit in :where() so the explicit modifiers always win over them.
 %dsf-demo-btn {
-  font: 500 14px/20px var(--font-sans);
-  height: 40px;
-  padding: 0 20px;
+  font: 500 15px/20px var(--font-sans);
+  height: 44px;
+  padding: 0 24px;
   border-radius: var(--radius-full);
   border: 1px solid transparent;
   background: var(--primary-container);

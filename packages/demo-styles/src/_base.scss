@@ -1,7 +1,29 @@
-// The page itself: canvas ground, system font stack.
+// The page itself: ground, system font stack, and a footer that stays at the bottom of a short page.
 .dsf-demo-page {
   margin: 0;
   background: var(--canvas);
   color: var(--on-surface);
-  font: 15px/22px var(--font-sans);
+  font: 16px/24px var(--font-sans);
+
+  &,
+  dsf-demo-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+
+  a {
+    color: var(--primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+// The bare app content before the shell is built around it.
+dsf-demo-shell:not(:defined) {
+  visibility: hidden;
 }

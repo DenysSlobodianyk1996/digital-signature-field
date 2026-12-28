@@ -18,11 +18,11 @@ pnpm nx e2e demo-angular         # Playwright smoke tests against the production
 
 ## What each section shows
 
-The look comes from the shared demo stylesheet ([`packages/demo-styles`](../../packages/demo-styles)), first in the `styles` array of `angular.json`. The app bar and footer are static markup in [`src/index.html`](src/index.html); the app renders `main` with one card per section, and [`src/styles.css`](src/styles.css) holds only this demo's own rules.
+The look comes from the shared demo stylesheet ([`packages/demo-styles`](../../packages/demo-styles)), first in the `styles` array of `angular.json`. [`src/index.html`](src/index.html) wraps the app in the shared `<dsf-demo-shell>` (top bar, examples list, tabs, footer); the app renders one card per example, the shell shows the one in the URL hash (`#dialog`), and [`src/styles.css`](src/styles.css) holds only this demo's own rules.
 
 Each card is a shell in [`app.ts`](src/app/app.ts) (heading, description, value panel, status chips, test ids) around the recipe's own example component in [`src/app/examples/`](src/app/examples), which holds only what you would write in your app and exposes its value through a `model` (or the form binding). Every field shows its current value as an `<img>` preview (values are data URLs) and, under **Raw value**, the value itself ([`value-view.ts`](src/app/value-view.ts)).
 
-**Preview | Code** on each card (`<dsf-demo-code>` from [`packages/demo-styles`](../../packages/demo-styles), imported in [`src/main.ts`](src/main.ts)) shows that card's example files, one tab per file. The Angular builders cannot import a `.ts` file both as code and as text, so [`tools/example-sources.mjs`](../../tools/example-sources.mjs) writes them into `src/app/example-sources.generated.ts` (git-ignored). The Nx `example-sources` target runs it before `build`, `serve` (which also watches the examples), `test` and `typecheck`.
+**View code** on each card (`<dsf-demo-code>` from [`packages/demo-styles`](../../packages/demo-styles), imported in [`src/main.ts`](src/main.ts)) shows that card's example files, one tab per file. The Angular builders cannot import a `.ts` file both as code and as text, so [`tools/example-sources.mjs`](../../tools/example-sources.mjs) writes them into `src/app/example-sources.generated.ts` (git-ignored). The Nx `example-sources` target runs it before `build`, `serve` (which also watches the examples), `test` and `typecheck`.
 
 | Section | Variant | What it demonstrates | Example files |
 | --- | --- | --- | --- |
@@ -38,4 +38,4 @@ Each card is a shell in [`app.ts`](src/app/app.ts) (heading, description, value 
 - [`src/*.spec.ts`](src): the wrapper's inputs, outputs, methods and form bindings.
 - [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts): drawing sets the signal-forms and reactive-forms values; the shared demo stylesheet loads and styles the page.
 - [`e2e/recipes.spec.ts`](e2e/recipes.spec.ts): the headless toolbar, dialog Save / Cancel, value previews, custom styles, and the top bar and RTL rail layouts.
-- [`e2e/code-view.spec.ts`](e2e/code-view.spec.ts): each card's Code view shows its example files exactly as on disk; a drawn value survives Code and back.
+- [`e2e/code-view.spec.ts`](e2e/code-view.spec.ts): each card's code panel shows its example files exactly as on disk; a drawn value survives opening and closing it.

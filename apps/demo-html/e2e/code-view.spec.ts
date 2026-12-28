@@ -3,7 +3,7 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const SVG_DATA_URL = /^data:image\/svg\+xml;base64,.+/;
 
-// The Preview | Code toggle (<dsf-demo-code>, packages/demo-styles) on every recipe card. The code view
+// The "View code" button (<dsf-demo-code>, packages/demo-styles) on every example. The code panel
 // must show the example files exactly as they are on disk: the page fetches the same files it shows.
 const example = (name: string) => readFileSync(new URL(`../src/examples/${name}`, import.meta.url), 'utf8');
 
@@ -16,8 +16,7 @@ const cards: Record<string, string[]> = {
   'side-rail': ['side-rail.html', 'side-rail.js'],
 };
 
-const toggle = (card: Locator, name: 'Preview' | 'Code') =>
-  card.getByRole('group', { name: 'View' }).getByRole('button', { name, exact: true });
+const viewCode = (card: Locator) => card.getByRole('button', { name: 'View code' });
 /** The text of the card's visible code (the active file tab), exactly as rendered. */
 const shownCode = (card: Locator) => card.getByRole('tabpanel').locator('code').textContent();
 
@@ -26,9 +25,10 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const [id, files] of Object.entries(cards)) {
-  test(`${id}: Code shows one tab per example file, with the file's text`, async ({ page }) => {
+  test(`${id}: the code shows one tab per example file, with the file's text`, async ({ page }) => {
+    await page.goto(`./#${id}`);
     const card = page.getByTestId(id);
-    await toggle(card, 'Code').click();
+    await viewCode(card).click();
     const tabs = card.getByRole('tab');
     await expect(tabs).toHaveText(files);
     for (const [i, name] of files.entries()) {
@@ -50,54 +50,44 @@ async function drawIn(page: Page, scope: Locator): Promise<void> {
   await page.mouse.up();
 }
 
-test('draw, switch to Code and back: the drawn value is still there', async ({ page }) => {
+test('open and close the code: the field stays visible and keeps the drawn value', async ({ page }) => {
+  await page.goto('./#headless');
   const card = page.getByTestId('headless');
   const value = card.getByTestId('value');
   await drawIn(page, card);
   await expect(value).toHaveText(SVG_DATA_URL);
   const drawn = await value.textContent();
 
-  await toggle(card, 'Code').click();
-  await toggle(card, 'Preview').click();
+  await viewCode(card).click();
+  await viewCode(card).click();
   await expect(value).toHaveText(drawn!);
   await expect(card.getByRole('button', { name: 'Undo' })).toBeEnabled();
 });
 
-test('the toggle reports its mode with aria-pressed; Code hides the preview without removing it', async ({ page }) => {
+test('"View code" reports its state and opens the files above the running example', async ({ page }) => {
+  await page.goto('./#pen-options');
   const card = page.getByTestId('pen-options');
   const field = card.locator('digital-signature-field');
-  const heading = card.getByRole('heading', { name: 'Actions bar above, with pen options' });
-  await expect(toggle(card, 'Preview')).toHaveAttribute('aria-pressed', 'true');
-  await expect(toggle(card, 'Code')).toHaveAttribute('aria-pressed', 'false');
+  await expect(viewCode(card)).toHaveAttribute('aria-expanded', 'false');
   await expect(field).toBeVisible();
   await expect(card.getByRole('tabpanel')).toBeHidden();
 
-  await toggle(card, 'Code').click();
-  await expect(toggle(card, 'Preview')).toHaveAttribute('aria-pressed', 'false');
-  await expect(toggle(card, 'Code')).toHaveAttribute('aria-pressed', 'true');
-  await expect(field).toBeHidden();
-  await expect(field).toHaveCount(1); // hidden, still in the page
+  await viewCode(card).click();
+  await expect(viewCode(card)).toHaveAttribute('aria-expanded', 'true');
   await expect(card.getByRole('tabpanel')).toBeVisible();
-  await expect(heading).toBeVisible(); // the card header stays in both modes
-
-  await toggle(card, 'Preview').click();
   await expect(field).toBeVisible();
-  await expect(card.getByRole('tabpanel')).toBeHidden();
-  await expect(heading).toBeVisible();
-});
+  const panel = (await card.getByRole('tabpanel').boundingBox())!;
+  expect(panel.y + panel.height).toBeLessThanOrEqual((await field.boundingBox())!.y);
 
-test('cards toggle independently', async ({ page }) => {
-  const dialog = page.getByTestId('dialog');
-  const headless = page.getByTestId('headless');
-  await toggle(dialog, 'Code').click();
-  await expect(dialog.getByRole('tabpanel')).toBeVisible();
-  await expect(headless.locator('digital-signature-field')).toBeVisible();
-  await expect(toggle(headless, 'Preview')).toHaveAttribute('aria-pressed', 'true');
+  await viewCode(card).click();
+  await expect(viewCode(card)).toHaveAttribute('aria-expanded', 'false');
+  await expect(card.getByRole('tabpanel')).toBeHidden();
 });
 
 test('file tabs follow the ARIA tab pattern with the arrow keys', async ({ page }) => {
+  await page.goto('./#custom-styles');
   const card = page.getByTestId('custom-styles');
-  await toggle(card, 'Code').click();
+  await viewCode(card).click();
   const tabs = card.getByRole('tab');
   const panel = card.getByRole('tabpanel');
   await expect(card.getByRole('tablist', { name: 'Files' })).toBeVisible();
@@ -126,9 +116,10 @@ test('file tabs follow the ARIA tab pattern with the arrow keys', async ({ page 
 test('setting files again keeps the active tab when the file names are the same, and resets it when not', async ({
   page,
 }) => {
+  await page.goto('./#custom-styles');
   const card = page.getByTestId('custom-styles');
   const view = card.locator('dsf-demo-code');
-  await toggle(card, 'Code').click();
+  await viewCode(card).click();
   await card.getByRole('tab', { name: 'custom-styles.css' }).click();
 
   // A framework re-render hands the element a new array of the same files.
@@ -146,8 +137,9 @@ test('setting files again keeps the active tab when the file names are the same,
 test('Copy puts the active file on the clipboard and confirms it', async ({ page, context, browserName }) => {
   test.skip(browserName !== 'chromium', 'clipboard permissions are granted in Chromium only');
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('./#dialog');
   const card = page.getByTestId('dialog');
-  await toggle(card, 'Code').click();
+  await viewCode(card).click();
   await card.getByRole('tab', { name: 'dialog.js' }).click();
   await card.getByRole('button', { name: 'Copy' }).click();
   await expect(card.getByRole('button', { name: 'Copied' })).toBeVisible();
@@ -158,7 +150,7 @@ test('Copy puts the active file on the clipboard and confirms it', async ({ page
 test('long lines scroll inside the code view instead of widening the card', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   const card = page.getByTestId('default');
-  await toggle(card, 'Code').click();
+  await viewCode(card).click();
   await card.getByRole('tab', { name: 'default.js' }).click();
   const pre = card.getByRole('tabpanel').locator('pre');
   const { scrollWidth, clientWidth, overflowX } = await pre.evaluate((el) => ({

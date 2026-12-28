@@ -1,159 +1,111 @@
 # demo-styles
 
-**DSF Demo Design · Ink**: the look of the demo apps (Angular, Angular 17, React, Vue, plain HTML) and the GitHub Pages index that links them. One theme, Ink: a mid-tone grey canvas, soft off-white cards, near-monochrome greys and one violet accent. Material 3 in spirit (app bar, tonal surfaces, pill buttons, chips, one elevation level), written by hand with no UI library and no web fonts.
+**DSF Demo Design**: the look and the page shell of the demo site: the demo apps (Angular, Angular 17, React, Vue, plain HTML) and the GitHub Pages start page. Laid out like the Angular Material docs: white (or near-black) ground, thin outlines, one violet accent, light and dark. Written by hand with no UI library and no web fonts.
 
-The design reference is the [Design System artifact](https://claude.ai/artifact/3ajM4wBAPyRiv7viBm8Yfk) (private). This README mirrors it and is the in-repo, public reference; ADR-0012 records the decision.
+This README is the reference; ADR-0012 and ADR-0013 record the decisions.
 
-Private Nx project `demo-styles`, never published. SCSS source in [`src/`](src) (tokens, field theme, base, one partial per component), built with `sass` into one `dist/demo-styles.css`:
+Private Nx project `demo-styles`, never published. SCSS and TypeScript in [`src/`](src); `build` writes one `dist/demo-styles.css` (`sass`) and one ES module per `.ts` file (`tsc`):
 
 ```bash
-pnpm nx build demo-styles   # packages/demo-styles/dist/demo-styles.css
+pnpm nx build demo-styles
 ```
+
+| source | what |
+| --- | --- |
+| [`demo-shell.ts`](src/demo-shell.ts) | `<dsf-demo-shell>`, the page around a demo's example cards |
+| [`demo-code.ts`](src/demo-code.ts) | `<dsf-demo-code>`, the example viewer of a card |
+| [`demo-catalog.ts`](src/demo-catalog.ts) | The frameworks and examples: ids, titles, summaries, card pictures, API rows |
+| [`demo-chrome.ts`](src/demo-chrome.ts) | Top bar, footer and the light / dark theme, shared by the shell and the start page |
+| [`demo-site.ts`](src/demo-site.ts) | The start page's framework picker |
+| `api-data.generated.ts` | The API and Styling tabs, generated from [`docs/api.md`](../../docs/api.md) by [`scripts/api-data.mjs`](scripts/api-data.mjs) (git-ignored) |
+| [`index.scss`](src/index.scss) | Tokens, field theme, base, one partial per component |
+
+**Adding an example**: add it to `demo-catalog.ts` and `_examples.scss`, then a card with the same `data-recipe` to every demo app. The site's e2e tests open every example in every demo.
 
 ## Using it in an app
 
-Apps load the **built CSS**, never the SCSS. Add `"@digital-signature-field/demo-styles": "workspace:*"` to the app's `dependencies` (so Nx `^build` builds it first), then:
+Apps load the **built files**, never the sources. Add `"@digital-signature-field/demo-styles": "workspace:*"` to the app's `dependencies` (so Nx `^build` builds it first), then:
 
-| App | How it loads `dist/demo-styles.css` |
-| --- | --- |
-| demo-html | `scripts/build.mjs` copies it next to `index.html`; `<link rel="stylesheet" href="./demo-styles.css">` before `./styles.css` |
-| demo-react, demo-vue | `import '@digital-signature-field/demo-styles/demo-styles.css'` in `main`, before `./styles.css` |
-| demo-angular, demo-angular-17 | first entry of `styles` in `angular.json` |
-| site | `scripts/build-pages.mjs` copies it to the site root; pages link it with a base-relative URL |
+| App | Stylesheet | Modules |
+| --- | --- | --- |
+| demo-html | `scripts/build.mjs` copies `dist/` next to `index.html`; `<link>` before `./styles.css` | `main.js` imports `./demo-shell.js` and `./demo-code.js` |
+| demo-react, demo-vue | `import '@digital-signature-field/demo-styles/demo-styles.css'` in `main`, before `./styles.css` | `import '@digital-signature-field/demo-styles/demo-shell.js'` and `…/demo-code.js` |
+| demo-angular, demo-angular-17 | first entry of `styles` in `angular.json` | the same imports in `main.ts`; `CUSTOM_ELEMENTS_SCHEMA` where a tag is used |
+| site | `scripts/build-pages.mjs` copies `dist/` to the site root | the start page and `404.html` load `demo-site.js` |
 
 Each app's own `src/styles.css` keeps only what is specific to that app (layout glue such as `[hidden]` or `#root`). The Custom styles recipe's `.fancy-signature` rules are not there: they are an example file of that card, `custom-styles.css` in each demo's examples directory, shown in its code view.
 
-## The code view: `<dsf-demo-code>`
-
-The one piece of demo chrome that is JavaScript, not CSS: the **Preview | Code** toggle of a recipe card. A framework-free custom element in [`src/demo-code.ts`](src/demo-code.ts), compiled by the same `build` (with `tsc`) to `dist/demo-code.js` and `dist/demo-code.d.ts`, next to `demo-styles.css`. Its look is in [`components/_demo-code.scss`](src/components/_demo-code.scss), through `::part()`, with the Ink tokens.
-
-**Loading it.** The module registers `<dsf-demo-code>` when imported (once; importing it twice is harmless):
-
-| App | How it loads `dist/demo-code.js` |
-| --- | --- |
-| demo-html | `scripts/build.mjs` copies it next to `index.html`; `main.js` does `import './demo-code.js'` |
-| bundled apps (React, Vue, Angular) | `import '@digital-signature-field/demo-styles/demo-code.js'` (types included); Angular also needs `CUSTOM_ELEMENTS_SCHEMA` where the tag is used |
-
-**Wrapping a card.** Put it inside the card and move the card's content into it: the heading and description go in the `header` slot (they stay visible in both modes, with the toggle next to them), everything else is the preview.
+## The page shell: `<dsf-demo-shell>`
 
 ```html
-<section class="dsf-demo-card" data-testid="default">
+<body class="dsf-demo-page">
+  <dsf-demo-shell framework="react" base="%BASE_URL%">
+    <div id="root"></div>
+  </dsf-demo-shell>
+</body>
+```
+
+It builds the page around its children: top bar, examples list, heading, framework switch, **Example | API | Styling** tabs and footer. Light DOM, styled by the stylesheet.
+
+- `framework`: this demo's id in the catalog. `base`: the demo's root URL (default: the document's base URL). At `/` the demo is served on its own, so the switch is disabled and "Examples" links the README.
+- The URL hash picks the example (`#dialog`); none or an unknown one shows the first. Every card stays rendered and only the picked one is displayed, so its state survives.
+- The switch opens the same example in the other demo. The last framework and the theme are remembered in `localStorage`.
+- Each page's `<head>` sets the remembered theme in a one-line inline script, before the first paint.
+
+## The example viewer: `<dsf-demo-code>`
+
+```html
+<section class="dsf-demo-card" data-recipe="default" data-testid="default">
   <dsf-demo-code>
+    <p slot="lead">One description sentence.</p>
     <h2 slot="header">Default</h2>
-    <p slot="header">One description sentence.</p>
-    <!-- the example, then the value panel: the preview -->
+    <!-- the example, then the value panel -->
     <div class="dsf-demo-value">…</div>
   </dsf-demo-code>
 </section>
 ```
 
-**Contract.**
+- `files` (property): an ordered array of `{ name, code }`. One tab per file, labelled with the real file name, showing `code` as plain text (never HTML), no wrapping, no highlighting. Setting other files resets to the first tab.
+- `open` (property, default `false`): whether the files are shown, above the example, which stays visible. The **View code** button toggles it (`aria-expanded`). The light-DOM children are slotted, never moved, so a framework keeps managing them.
+- File tabs: `tablist` "Files" / `tab` / `tabpanel`, with ←/→ (wrapping), Home and End. **Copy** writes the active file to the clipboard and reads "Copied" for 1.5 s; without clipboard access it does nothing (the text stays selectable).
+- Parts: `lead`, `viewer`, `bar`, `heading`, `code-toggle` (+ `pressed`), `code`, `code-bar`, `tabs`, `tab` (+ `selected`), `copy`, `panels`, `panel`, `pre`, `preview`.
 
-- `files` (property): an ordered array of `{ name, code }`. One tab per file, labelled with `name` (the real file name), showing `code` as plain text (never HTML) in a horizontally scrolling `<pre><code>`, no wrapping, no highlighting. Set it whenever the texts are available; it resets to the first tab. A single file still gets its tab.
-- `mode` (property): `'preview'` (default) or `'code'`; the toggle sets it. Code mode **hides** the preview (the default slot), never removes it, so live state (a drawn signature, a form's value) survives the round trip. The light-DOM children are slotted, never moved, so a framework keeps managing them.
-- Toggle: two buttons, **Preview** and **Code**, in a `group` named "View", with `aria-pressed`. File tabs: `tablist` "Files" / `tab` (`aria-selected`, roving `tabindex`) / `tabpanel`, with ←/→ (wrapping), Home and End. **Copy** writes the active file to the clipboard (Clipboard API) and reads "Copied" for 1.5 s; without clipboard access it does nothing (the text stays selectable).
-- Parts: `header`, `heading`, `toggle`, `toggle-button` (+ `pressed`), `preview`, `code`, `code-bar`, `tabs`, `tab` (+ `selected`), `copy`, `panels`, `panel`, `pre`.
-
-Tests drive it through roles, as a user does: `getByRole('group', { name: 'View' }).getByRole('button', { name: 'Code', exact: true })`, `getByRole('tab')`, `getByRole('tabpanel').locator('code')` (Playwright pierces the open shadow root).
+Tests drive both through roles, as a user does: `getByRole('button', { name: 'View code' })`, `getByRole('tab')`, `getByRole('tabpanel').locator('code')` (Playwright pierces the open shadow root).
 
 ## Tokens
 
-All tokens are CSS custom properties on `:root` (`var(--canvas)`, …), so a second theme can redefine them later.
+CSS custom properties on `:root`, listed with their values in [`_tokens.scss`](src/_tokens.scss). Colours are `light-dark()` pairs: they follow the system theme, or `data-theme="light|dark"` on the root.
 
-### Colour
+| token | usage |
+| --- | --- |
+| `canvas`, `side` | Page ground; examples list and code panel. |
+| `surface`, `surface-2` | The viewer and dialogs; tonal panels, title bars, inline code, hover. |
+| `on-surface`, `muted` | Text; descriptions, labels, raw values. |
+| `outline`, `outline-variant` | Control borders; hairlines and card outlines. |
+| `primary` / `on-primary` | The one accent: filled buttons, links, active tab, focus ring. |
+| `primary-container` / `on-primary-container` | Tonal buttons, the current example, the picked framework. |
+| `success*`, `error*` | Valid and invalid chips, the field's `--dsf-invalid-color`. |
+| `art`, `art-tint` | Start page pictures. |
+| `well`, `guide`, `ink` | The drawing area. The same in both themes: the default ink is black, so its paper stays light. |
 
-| token | value | usage |
-| --- | --- | --- |
-| `canvas` | `#8e8e95` | Page background behind the cards (mid tone). Text on it uses `on-canvas`. |
-| `on-canvas` | `#15161b` | Intro line and footer links directly on canvas. |
-| `bar` | `#26262c` | Top app bar background. |
-| `on-bar` | `#f1f0f6` | Title, back link and links on the bar. |
-| `surface` | `#e8e8eb` | Recipe cards and the demos index cards. |
-| `surface-2` | `#dadade` | Tonal panels in a card: value panel, inline code, neutral chips. |
-| `well` | `#f5f5f7` | Signature drawing area. Never pure white. |
-| `on-surface` | `#1b1b1f` | Headings and body text on `surface`, `surface-2`, `well`. |
-| `muted` | `#4c4c55` | Descriptions, labels, raw values. |
-| `outline` | `#7c7c86` | Control borders: outlined buttons, field border. |
-| `outline-variant` | `#b4b4bc` | Decorative hairlines, the field's baseline guide. Never the only edge of a control. |
-| `primary` | `#6446d2` | The one accent: filled buttons, links, field action buttons, focus ring. |
-| `on-primary` | `#ffffff` | Text on `primary`. |
-| `primary-container` | `#dcd3fb` | Tonal buttons, framework chip, field action hover. |
-| `on-primary-container` | `#2a1a6e` | Text on `primary-container`. |
-| `success` / `success-container` | `#2f6b3c` / `#cde8d1` | Valid chip. |
-| `error` / `error-container` | `#a3242c` / `#f6d4d4` | Invalid chip, the field's `--dsf-invalid-color`. |
-
-### Type, spacing, shape
-
-- **Fonts:** `font-sans` = `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; `font-mono` = `ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`. No downloads.
-- **Scale:** title 18/24 600 · headline 20/28 600 · intro 16/24 · body 15/22 · label 14/20 500 · overline 13/18 600 (uppercase, 0.6px) · code 13/20 mono · value 12/17 mono.
-- **Spacing:** `space-1` 4 · `space-2` 8 · `space-3` 12 · `space-4` 16 · `space-5` 20 · `space-6` 24 · `space-8` 32 (px).
-- **Radius:** `radius-s` 8 · `radius-m` 12 (field, value panel) · `radius-l` 20 (cards, dialogs) · `radius-full` 999 (buttons, chips).
-- **Shadow:** `elevation-1`, on cards and the app bar only.
-- **Layout:** `content-width` 960px, `field-height` 180px.
+Spacing `space-1` to `space-8` (4 to 32px), radii `radius-s` 8, `radius-m` 12, `radius-l` 24 and `radius-full`, `bar-height` 64, `field-height` 200, `font-sans`, `font-mono`.
 
 ## Theming the signature field
 
-The stylesheet sets the element's custom properties once, on `:root`, and the element inherits them:
+[`_field-theme.scss`](src/_field-theme.scss) sets the element's `--dsf-*` custom properties once, on `:root`, and the element inherits them. `--dsf-border` and `--dsf-focus-ring` are `border` / `outline` shorthands, not colours. The theme is deliberately not a `digital-signature-field { … }` rule: that would beat values a recipe sets on an ancestor (in the Angular apps `.fancy-signature` sits on the `dsf-signature` host). The "Custom styles" recipe keeps its own look, which the e2e tests assert.
 
-| element property | value |
-| --- | --- |
-| `--dsf-area-bg` | `well` |
-| `--dsf-border` | `1px solid` `outline` |
-| `--dsf-radius` | `radius-m` |
-| `--dsf-guide-color` | `outline-variant` |
-| `--dsf-button-color` | `primary` |
-| `--dsf-button-bg` | `transparent` |
-| `--dsf-button-hover-bg` | `primary-container` |
-| `--dsf-focus-ring` | `2px solid` `primary` |
-| `--dsf-invalid-color` | `error` |
-| `--dsf-height` | `field-height` |
+## Classes
 
-`--dsf-border` and `--dsf-focus-ring` are `border` / `outline` shorthands, not colours. The theme is deliberately not a `digital-signature-field { … }` rule: that would beat values a recipe sets on an ancestor (in the Angular apps `.fancy-signature` sits on the `dsf-signature` host). The "Custom styles" recipe (`.fancy-signature`) keeps its own look, which the e2e tests assert (12px radius, 999px action buttons, uppercase actions).
-
-## Components
-
-All classes start with `dsf-demo-`. Each app writes the shell itself; there are no shared components.
-
-```html
-<body class="dsf-demo-page">
-  <header class="dsf-demo-appbar">
-    <a href="…"><span aria-hidden="true">←</span> All demos</a>
-    <script>/* the back-link script: must directly follow the link */</script>
-    <h1>digital-signature-field · HTML</h1>
-    <span class="dsf-demo-chip dsf-demo-chip--primary">HTML</span>
-    <span class="dsf-demo-spacer"></span>
-    <a href="https://github.com/DenysSlobodianyk1996/digital-signature-field">GitHub</a>
-  </header>
-  <main class="dsf-demo-main">
-    <p class="dsf-demo-intro">One sentence.</p>
-    <section class="dsf-demo-card" data-testid="default">
-      <h2>Default</h2>
-      <p>One description sentence, with <code>attributes</code>.</p>
-      <!-- the recipe: field, form, buttons -->
-      <div class="dsf-demo-value">
-        <img alt="Signature preview" />
-        <details><summary>Raw value</summary><output>null</output></details>
-      </div>
-    </section>
-  </main>
-  <footer class="dsf-demo-footer"><a href="…">GitHub</a> <a href="…">npm · element</a></footer>
-</body>
-```
+All start with `dsf-demo-`. The shell and the start page write most of them; an app's cards use:
 
 | class | what |
 | --- | --- |
-| `.dsf-demo-page` | On `body`: canvas background, system font, 15/22 body text. |
-| `.dsf-demo-appbar` | Sticky top bar (`bar` / `on-bar`, `elevation-1`): back link, `h1`, framework chip, `.dsf-demo-spacer`, GitHub link. Wraps on narrow screens. |
-| `.dsf-demo-main` | The centred 960px column, `space-5` between cards. |
-| `.dsf-demo-intro` | The one intro line on canvas. |
-| `.dsf-demo-card` | One recipe: `h2`, one `> p` description (`muted`), then the demo. `surface`, `radius-l`, `space-6` padding. |
-| `.dsf-demo-cols` / `.dsf-demo-overline` | Side-by-side variants (stack below about 600px) and their uppercase column labels. |
+| `.dsf-demo-card` | One example, with `data-recipe` (its catalog id). |
+| `.dsf-demo-cols` | Side-by-side variants (stack below about 600px). |
 | `.dsf-demo-row` (`--end`) | A wrapping row of buttons and chips; `--end` aligns it to the end (dialog Cancel / Save). |
-| `.dsf-demo-btn` (`--filled`, `--outlined`) | Pill button, tonal by default. Filled = the one primary action; outlined = quiet actions (Disable, Start over, Cancel). The modifiers also work alone on a bare `button` in a card. |
-| `.dsf-demo-chip` (`--primary`, `--valid`, `--invalid`) | 26px pill label, never clickable. Neutral = untouched / required. |
-| `.dsf-demo-value` | Tonal panel under a field: optional preview `img` (≤200px on `well`) and `details` "Raw value" > `output` (mono 12px, wraps anywhere). |
-| `.dsf-demo-footer` | GitHub and npm links on canvas. |
-| `.dsf-demo-index` | Pages landing: grid of demo cards, `a` > `strong` (name) + `span aria-hidden="true"` (description), so each link's name is just the framework. |
+| `.dsf-demo-btn` (`--filled`, `--outlined`) | Pill button, tonal by default. Filled = the one primary action; outlined = quiet actions. The modifiers also work alone on a bare `button` in a card. |
+| `.dsf-demo-chip` (`--primary`, `--valid`, `--invalid`) | Pill label, never clickable. |
+| `.dsf-demo-value` | Tonal panel under a field: optional preview `img` and `details` "Raw value" > `output`. |
 
 ### Bare elements inside `.dsf-demo-card`
 
@@ -165,16 +117,12 @@ README recipe files (`App.tsx`, `SignatureInput.tsx`, `App.vue`) get **no** clas
 - `output`: mono 12/17, `muted`, wraps anywhere, scrolls past 8em; `form > output` (the submitted value) is a tonal panel.
 - `details` / `summary`: "Raw value" toggle, `muted` 500.
 - `dialog`: `surface`, `radius-l`, `space-6` padding, grid when open, dimmed backdrop. `h3` is the title size.
-- `code`, `a`, `h2`, `h3`.
+- `code`, `h2`, `h3`.
 
 `[hidden] { display: none !important }` is not part of the library: apps that toggle `hidden` on these elements keep it in their own `styles.css` (bare `output` gets `display: block` here).
 
 ## Usage rules
 
-- Copy is short, technical and literal; name the property, attribute or event in `code`. Sentence-case headings; buttons are verbs. One intro sentence per page, one description sentence per card. No marketing voice, no emoji.
-- The `h1` reads `digital-signature-field · <Framework>` exactly. Tests depend on it.
-- Canvas, then cards: readable text only on `surface`, `surface-2` or `well`. On canvas only the intro and the footer.
-- One accent: `primary` marks the one thing to do. Everything else is grey. States are chips.
-- The drawing area is the brightest thing on the page.
-- Shapes: cards `radius-l`, panels and the field `radius-m`, buttons and chips `radius-full`. One shadow level.
-- No icons of its own: only the element's built-in action icons, and the text arrow "← All demos".
+- Copy is short, technical and literal; name the property, attribute or event in `code`. Sentence-case headings; buttons are verbs. One description sentence per card. No marketing voice, no emoji.
+- One accent: `primary` marks the one thing to do and where you are. Everything else is neutral. States are chips.
+- Outlines, not shadows, separate surfaces.

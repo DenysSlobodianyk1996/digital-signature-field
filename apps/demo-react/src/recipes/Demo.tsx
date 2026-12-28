@@ -19,7 +19,7 @@ import { ValueView } from './ValueView';
 
 /**
  * The demo page: one card per recipe in docs/variants/. Each card is a shell (heading, description, value
- * panel, Preview | Code toggle) around an example from src/examples/, whose source the code view shows.
+ * panel, example viewer) around an example from src/examples/, whose source the code view shows.
  */
 export function Demo() {
   return (

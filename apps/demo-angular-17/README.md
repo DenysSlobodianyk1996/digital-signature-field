@@ -22,7 +22,7 @@ pnpm nx e2e demo-angular-17        # Playwright smoke tests against the producti
 
 Each card is a shell in [`app.component.ts`](src/app/app.component.ts) (heading, description, value panel, status chips, test ids) around the recipe's own standalone example component in [`src/app/examples/`](src/app/examples), which holds only what you would write in an Angular 17 app and exposes its value through a `model` (or the form binding). Every field shows its current value as an `<img>` preview (values are data URLs) and, under **Raw value**, the value itself ([`value-view.component.ts`](src/app/value-view.component.ts)).
 
-**Preview | Code** on each card (`<dsf-demo-code>` from [`packages/demo-styles`](../../packages/demo-styles), imported in [`src/main.ts`](src/main.ts)) shows that card's example files, one tab per file. The Angular builders cannot import a `.ts` file both as code and as text, so [`tools/example-sources.mjs`](../../tools/example-sources.mjs) writes them into `src/app/example-sources.generated.ts` (git-ignored). The Nx `example-sources` target runs it before `build`, `serve` (which also watches the examples), `test` (Karma) and `typecheck`.
+**View code** on each card (`<dsf-demo-code>` from [`packages/demo-styles`](../../packages/demo-styles), imported in [`src/main.ts`](src/main.ts)) shows that card's example files, one tab per file. The Angular builders cannot import a `.ts` file both as code and as text, so [`tools/example-sources.mjs`](../../tools/example-sources.mjs) writes them into `src/app/example-sources.generated.ts` (git-ignored). The Nx `example-sources` target runs it before `build`, `serve` (which also watches the examples), `test` (Karma) and `typecheck`.
 
 | Section | Variant | What it demonstrates | Example files |
 | --- | --- | --- | --- |
@@ -40,4 +40,4 @@ The production build warns that some `::part()` rules of the shared stylesheet a
 - [`src/*.spec.ts`](src): the wrapper in CVA mode.
 - [`e2e/smoke.spec.ts`](e2e/smoke.spec.ts): drawing sets the reactive-forms and template-driven-forms values; the shared demo design styles the shell and themes the fields.
 - [`e2e/recipes.spec.ts`](e2e/recipes.spec.ts): the headless toolbar, dialog Save / Cancel, value previews, custom styles, and the top bar and RTL rail layouts.
-- [`e2e/code-view.spec.ts`](e2e/code-view.spec.ts): each card's Code view shows its example files exactly as on disk; a drawn value survives Code and back.
+- [`e2e/code-view.spec.ts`](e2e/code-view.spec.ts): each card's code panel shows its example files exactly as on disk; a drawn value survives opening and closing it.

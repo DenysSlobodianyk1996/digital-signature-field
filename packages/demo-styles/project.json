@@ -4,13 +4,27 @@
   "projectType": "library",
   "sourceRoot": "packages/demo-styles/src",
   "tags": ["scope:demo"],
+  "//": "docs/api.md is an input: scripts/api-data.mjs turns it into the shell's API and Styling tabs.",
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "!{projectRoot}/src/*.generated.ts", "sharedGlobals", "{workspaceRoot}/docs/api.md"]
+  },
   "targets": {
+    "api-data": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["{projectRoot}/scripts/api-data.mjs", "{workspaceRoot}/docs/api.md"],
+      "outputs": ["{projectRoot}/src/api-data.generated.ts"],
+      "options": {
+        "cwd": "{projectRoot}",
+        "command": "node scripts/api-data.mjs"
+      }
+    },
     "build": {
       "executor": "nx:run-commands",
+      "dependsOn": ["^build", "api-data"],
       "outputs": ["{projectRoot}/dist"],
       "inputs": [
-        "{projectRoot}/src/**/*",
-        "{projectRoot}/tsconfig.lib.json",
+        "default",
         { "externalDependencies": ["sass", "typescript"] }
       ],
       "options": {
@@ -21,6 +35,7 @@
     },
     "typecheck": {
       "executor": "nx:run-commands",
+      "dependsOn": ["^build", "api-data"],
       "options": {
         "cwd": "{projectRoot}",
         "command": "tsc -p tsconfig.lib.json --noEmit"

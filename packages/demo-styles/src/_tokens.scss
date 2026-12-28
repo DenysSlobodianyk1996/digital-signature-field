@@ -1,31 +1,35 @@
-// DSF Demo Design · Ink: every token as a CSS custom property on :root, so a second theme can later
-// redefine them without touching the components.
+// DSF Demo Design: every token as a CSS custom property on :root. Colours are light-dark() pairs: they
+// follow the system theme, or the reader's choice (`data-theme` on the root, set by demo-chrome.ts).
 @use 'sass:meta';
 
 $color: (
-  'canvas': #8e8e95,
-  'on-canvas': #15161b,
-  'bar': #26262c,
-  'on-bar': #f1f0f6,
-  'surface': #e8e8eb,
-  'surface-2': #dadade,
-  'well': #f5f5f7,
-  'on-surface': #1b1b1f,
-  'muted': #4c4c55,
-  'outline': #7c7c86,
-  'outline-variant': #b4b4bc,
-  'primary': #6446d2,
-  'on-primary': #ffffff,
-  'primary-container': #dcd3fb,
-  'on-primary-container': #2a1a6e,
-  'success': #2f6b3c,
-  'success-container': #cde8d1,
-  'error': #a3242c,
-  'error-container': #f6d4d4,
+  'canvas': light-dark(#ffffff, #131218),
+  'side': light-dark(#faf8ff, #19171f),
+  'surface': light-dark(#ffffff, #131218),
+  'surface-2': light-dark(#f4f1fb, #211f29),
+  'on-surface': light-dark(#1c1b20, #e6e1e9),
+  'muted': light-dark(#504d59, #c4bfcc),
+  'outline': light-dark(#7a7585, #938e9d),
+  'outline-variant': light-dark(#d5d0de, #45414f),
+  'primary': light-dark(#6446d2, #cbbeff),
+  'on-primary': light-dark(#ffffff, #2f1590),
+  'primary-container': light-dark(#e8e0ff, #3d3170),
+  'on-primary-container': light-dark(#2a1a6e, #e8e0ff),
+  'success': light-dark(#2f6b3c, #a9d9b0),
+  'success-container': light-dark(#cde8d1, #1f4a2a),
+  'error': light-dark(#a3242c, #ffb4ab),
+  'error-container': light-dark(#f6d4d4, #5f1a1c),
+  // The pictures on the start page.
+  'art': light-dark(#efeaff, #292438),
+  'art-tint': light-dark(#d9ceff, #4b3d86),
+  // Paper: the drawing area stays light in the dark theme too, because the default ink is black.
+  'well': #f8f7fb,
+  'guide': #b4b0be,
+  'ink': #1c1b20,
 );
 
 $font: (
-  'font-sans': (system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif),
+  'font-sans': (Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif),
   'font-mono': (ui-monospace, SFMono-Regular, Menlo, Consolas, monospace),
 );
 
@@ -42,17 +46,26 @@ $space: (
 $radius: (
   'radius-s': 8px,
   'radius-m': 12px,
-  'radius-l': 20px,
+  'radius-l': 24px,
   'radius-full': 999px,
 );
 
 $other: (
-  'elevation-1': (0 1px 2px rgba(0, 0, 0, 0.18), 0 1px 3px 1px rgba(0, 0, 0, 0.08)),
-  'content-width': 960px,
-  'field-height': 180px,
+  'bar-height': 64px,
+  'field-height': 200px,
 );
 
 :root {
+  color-scheme: light dark;
+
+  &[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  &[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
   @each $group in ($color, $font, $space, $radius, $other) {
     @each $name, $value in $group {
       --#{$name}: #{meta.inspect($value)};

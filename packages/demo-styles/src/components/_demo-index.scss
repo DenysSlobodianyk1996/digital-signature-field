@@ -1,37 +1,109 @@
-// The Pages landing: a grid of demo cards. The description span is aria-hidden so each link's
-// accessible name stays the bare framework name.
-.dsf-demo-index {
+// The start page: the framework picker (a radio group drawn as tiles), then a grid of example cards.
+.dsf-demo-frameworks {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-3);
+  margin: 0 0 40px;
+  padding: 0;
+  border: none;
 
-  a {
+  legend {
+    padding: 0;
+    margin: 0 0 var(--space-4);
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  label {
+    position: relative;
     display: grid;
-    gap: var(--space-1);
-    padding: var(--space-5);
-    border-radius: var(--radius-l);
-    background: var(--surface);
-    box-shadow: var(--elevation-1);
-    color: var(--on-surface);
-    text-decoration: none;
+    align-content: start;
+    padding: var(--space-3) 44px var(--space-3) var(--space-4);
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-m);
+    cursor: pointer;
 
     &:hover {
-      background: var(--well);
+      background: var(--surface-2);
     }
 
-    &:focus-visible {
+    &:has(:checked) {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    &:has(:focus-visible) {
       outline: 2px solid var(--primary);
       outline-offset: 2px;
     }
   }
 
+  input {
+    position: absolute;
+    inset-block-start: 14px;
+    inset-inline-end: 14px;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--primary);
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
   strong {
-    font-size: 18px;
-    color: var(--primary);
+    font-weight: 500;
   }
 
   span {
-    color: var(--muted);
     font-size: 14px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+}
+
+.dsf-demo-index {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 28px;
+
+  a {
+    display: block;
+    border: 1px solid var(--outline-variant);
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--surface-2);
+      border-color: var(--primary);
+    }
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--art);
+    border-bottom: 1px solid var(--outline-variant);
+  }
+
+  h3 {
+    margin: 0;
+    padding: var(--space-4) var(--space-4) var(--space-1);
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 500;
+    color: var(--on-surface);
+  }
+
+  p {
+    margin: 0;
+    padding: 0 var(--space-4) 18px;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--muted);
   }
 }

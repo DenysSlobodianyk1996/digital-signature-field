@@ -19,13 +19,13 @@ pnpm nx e2e demo-vue       # Playwright smoke tests against the production build
 
 Setup worth copying: `isCustomElement` in [`vite.config.ts`](vite.config.ts) tells Vue the tag is a custom element, and [`src/digital-signature-field.d.ts`](src/digital-signature-field.d.ts) declares it in `GlobalComponents` so props and `$event` are type-checked.
 
-The page shell, cards and field theme come from the shared demo stylesheet ([`packages/demo-styles`](../../packages/demo-styles)), imported in [`src/main.ts`](src/main.ts) before [`src/styles.css`](src/styles.css), which holds only this demo's own rules. [`src/main.ts`](src/main.ts) also loads the same package's `demo-code.js`, the **Preview | Code** toggle (`<dsf-demo-code>`) on every card. The app mounts on `<main class="dsf-demo-main">` in `index.html`, so each recipe card sits directly in the main column.
+The page shell, cards and field theme come from the shared demo stylesheet ([`packages/demo-styles`](../../packages/demo-styles)), imported in [`src/main.ts`](src/main.ts) before [`src/styles.css`](src/styles.css), which holds only this demo's own rules. [`src/main.ts`](src/main.ts) also loads the same package's `demo-shell.js`, the page around the cards (`<dsf-demo-shell>` in `index.html`, which shows the example in the URL hash, such as `#dialog`), and `demo-code.js`, the example viewer with the **View code** button (`<dsf-demo-code>`).
 
 ## What each section shows
 
 Every section shows the current value as an `<img>` preview (values are data URLs) and, under **Raw value**, the value itself.
 
-Each card is a shell ([`RecipeCard.ts`](src/recipes/RecipeCard.ts), filled in [`DemoPage.vue`](src/recipes/DemoPage.vue): heading, description, value panel) around the recipe's example file(s) in [`src/examples/`](src/examples) (the README's `App.vue` for Default), which hold only what an app would write and expose the value through `v-model`. `DemoPage.vue` imports each example a second time with Vite's `?raw` suffix and hands the text to the card's **Code** view, so the code shown is the file itself.
+Each card is a shell ([`RecipeCard.ts`](src/recipes/RecipeCard.ts), filled in [`DemoPage.vue`](src/recipes/DemoPage.vue): heading, description, value panel) around the recipe's example file(s) in [`src/examples/`](src/examples) (the README's `App.vue` for Default), which hold only what an app would write and expose the value through `v-model`. `DemoPage.vue` imports each example a second time with Vite's `?raw` suffix and hands the text to the card's code panel, so the code shown is the file itself.
 
 | Section | Variant | What it demonstrates | Source |
 | --- | --- | --- | --- |

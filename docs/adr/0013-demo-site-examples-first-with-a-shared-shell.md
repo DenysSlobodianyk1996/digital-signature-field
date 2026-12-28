@@ -1,0 +1,9 @@
+# The demo site is laid out by example, in one shared page shell
+
+The demo site follows the layout of the Angular Material docs. The start page has a framework picker and a grid of example cards. An example page has a list of the examples, a framework switch that stays on the same example, and Example | API | Styling tabs. It replaces a page of frameworks, each opening one long column of cards, which hid what the field can do. The theme is light and dark (`light-dark()` tokens, the system setting by default, a button to override it), white with thin outlines and the violet accent; it replaces the single mid-tone "Ink" theme of ADR-0012. The drawing area stays light in both, because the default ink is black.
+
+The page around the cards is one framework-free custom element, `<dsf-demo-shell>`, in `packages/demo-styles`. This reverses ADR-0012's "no shared shell components": with a list, tabs, a menu, a theme and a framework switch, the shell is behaviour, and five copies of it would drift. It is light DOM and stands outside the framework's root, so each app still renders plain cards. ADR-0012's other decisions stand: one private package, hand-written SCSS built to CSS, no UI library (Angular Material would only serve two of the five demos and would hide the element's own styling API), class-free README recipes.
+
+- **All cards stay rendered; CSS shows the one in the URL hash.** A drawn signature survives moving between examples, and no framework needs a router. The hash also avoids GitHub Pages' 404 fallback, which path routes would go through.
+- **The API and Styling tabs are generated from `docs/api.md`** at build time. `src/demo-catalog.ts` only names the rows an example uses, so the reference is written once.
+- **`<dsf-demo-code>` opens the files above the running example** instead of swapping the two, so the code and its result are visible together.

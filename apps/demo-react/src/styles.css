@@ -1,7 +1,2 @@
 /* Only what is specific to this demo. The page shell, cards, buttons and the field theme come from
    demo-styles.css (packages/demo-styles), imported first in main.tsx. */
-
-/* React renders the cards into #root; let them sit in the main column's grid like the other demos. */
-#root {
-  display: contents;
-}

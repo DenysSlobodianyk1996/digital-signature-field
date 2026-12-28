@@ -1,0 +1,62 @@
+// The API and Styling tabs: a heading, one sentence, then name / description rows.
+.dsf-demo-reference {
+  h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 400;
+  }
+
+  > p {
+    max-width: 68ch;
+    margin: 0 0 var(--space-5);
+    color: var(--muted);
+  }
+
+  code,
+  dt,
+  small {
+    font-family: var(--font-mono);
+    overflow-wrap: anywhere;
+  }
+
+  code {
+    font-size: 14px;
+  }
+
+  dl {
+    margin: 0;
+    border-bottom: 1px solid var(--outline-variant);
+
+    > div {
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: var(--space-1) var(--space-6);
+      padding: var(--space-4) 0;
+      border-top: 1px solid var(--outline-variant);
+
+      @media (max-width: 600px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  dt {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--primary);
+  }
+
+  dd,
+  dd p {
+    margin: 0;
+  }
+
+  small {
+    display: block;
+    margin-bottom: var(--space-1);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+}

@@ -21,12 +21,19 @@
     gap: 2px;
   }
 
+  // A label, not one of the links below it.
   h2 {
-    margin: 0 0 var(--space-2);
-    padding: 0 var(--space-4);
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--muted);
+    margin: 0 0 var(--space-3);
+    padding: 0 var(--space-4) var(--space-3);
+    border-bottom: 1px solid var(--outline-variant);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--on-surface);
+    cursor: default;
+    user-select: none;
   }
 
   a {

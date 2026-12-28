@@ -11,6 +11,8 @@ const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 test('the list opens one example at a time and marks it as current', async ({ page }) => {
   await page.goto('./');
   await expect(list(page).getByRole('link')).toHaveText(examples);
+  // The list's own title is a label, not a link.
+  await expect(list(page).getByRole('heading', { name: 'Examples' }).locator('a, button')).toHaveCount(0);
   await expect(heading(page)).toHaveText('Default');
   for (const title of examples) {
     await list(page).getByRole('link', { name: title }).click();

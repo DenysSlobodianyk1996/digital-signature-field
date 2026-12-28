@@ -61,6 +61,9 @@ const paths = demos.map((demo) => demo.path);
 if (frameworks.map(({ id }) => id).sort().join() !== [...paths].sort().join())
   throw new Error('demo-catalog.ts `frameworks` and the demos built here differ');
 
+/** Lets a long camel-case name wrap between its words in a narrow tile. */
+const breakable = (text) => text.replace(/([a-z])([A-Z])/g, '$1<wbr>$2');
+
 const parts = {
   SITE_BASE: siteBase,
   DEMO_PATHS: JSON.stringify(paths),
@@ -69,7 +72,7 @@ const parts = {
   FRAMEWORKS: frameworks
     .map(
       ({ id, name, summary }, i) =>
-        `<label><strong>${name}</strong><span>${summary}</span><input type="radio" name="framework" value="${id}" aria-label="${name}"${i ? '' : ' checked'} /></label>`,
+        `<label><strong>${name}</strong><span>${breakable(summary)}</span><input type="radio" name="framework" value="${id}" aria-label="${name}"${i ? '' : ' checked'} /></label>`,
     )
     .join('\n        '),
   // demo-site.js points these at the picked framework; without JavaScript they open the first one.

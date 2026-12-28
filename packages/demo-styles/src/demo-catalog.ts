@@ -22,7 +22,7 @@ export interface DemoExample {
 
 export const frameworks: readonly DemoFramework[] = [
   { id: 'angular', name: 'Angular', summary: 'Signal and reactive forms' },
-  { id: 'angular-17', name: 'Angular 17', summary: 'Forms in CVA mode' },
+  { id: 'angular-17', name: 'Angular 17', summary: 'ControlValueAccessor mode' },
   { id: 'react', name: 'React 19', summary: 'The element in JSX' },
   { id: 'vue', name: 'Vue 3', summary: 'The element in templates' },
   { id: 'html', name: 'HTML', summary: 'No framework, no bundler' },

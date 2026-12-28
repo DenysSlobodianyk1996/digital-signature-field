@@ -18,7 +18,7 @@
     position: relative;
     display: grid;
     align-content: start;
-    padding: var(--space-3) 44px var(--space-3) var(--space-4);
+    padding: var(--space-3) var(--space-4);
     border: 1px solid var(--outline-variant);
     border-radius: var(--radius-m);
     cursor: pointer;
@@ -54,6 +54,7 @@
   }
 
   strong {
+    padding-inline-end: 28px; // the radio
     font-weight: 500;
   }
 
